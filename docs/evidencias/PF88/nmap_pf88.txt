@@ -1,0 +1,10 @@
+# Nmap 7.98 scan initiated Wed Sep 16 10:23:01 2026 as: /usr/lib/nmap/nmap --privileged -oN /home/kali/nmap_pf88_20260916.txt 192.168.133.133
+Nmap scan report for 192.168.133.133
+Host is up (0.0011s latency).
+Not shown: 998 closed tcp ports (reset)
+PORT     STATE SERVICE
+22/tcp   open  ssh
+8080/tcp open  http-proxy
+MAC Address: 00:0C:29:3A:1B:32 (VMware)
+
+# Nmap done at Wed Sep 16 10:23:02 2026 -- 1 IP address (1 host up) scanned in 1.02 seconds

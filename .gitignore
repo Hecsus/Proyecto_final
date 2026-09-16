@@ -1,0 +1,36 @@
+# Credenciales y variables reales
+.env
+*.key
+*.pem
+
+# Máquina virtual
+*.ova
+*.ovf
+*.vmdk
+*.vmx
+*.vmem
+*.vmss
+*.vmsn
+*.nvram
+vmware/
+downloads/
+
+# Material privado
+private/
+00_CONTROL/
+secrets/
+whitebox/
+backups/
+
+# Archivos temporales
+*.log
+*.swp
+*~
+.DS_Store
+__pycache__/
+.venv/
+
+# Instaladores e imágenes descargadas
+*.exe
+*.msi
+*.iso

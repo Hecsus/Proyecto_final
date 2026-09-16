@@ -1,0 +1,46 @@
+services:
+  db:
+    image: mariadb:11.4
+    container_name: rewind-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${MARIADB_DATABASE}
+      MARIADB_USER: ${MARIADB_USER}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - net_backend
+
+  wordpress:
+    image: wordpress:7.0.2-php8.3-apache
+    container_name: rewind-wordpress
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: ${MARIADB_USER}
+      WORDPRESS_DB_PASSWORD: ${MARIADB_PASSWORD}
+      WORDPRESS_DB_NAME: ${MARIADB_DATABASE}
+    volumes:
+      - wordpress_data:/var/www/html
+    networks:
+      - net_frontend
+      - net_backend
+
+networks:
+  net_frontend:
+    name: rewind_frontend
+  net_backend:
+    name: rewind_backend
+
+volumes:
+  db_data:
+    name: rewind_db_data
+  wordpress_data:
+    name: rewind_wordpress_data
+

@@ -1,0 +1,63 @@
+# Explicación del proyecto
+
+## Qué es REWIND 1999
+
+Es la infraestructura de un videoclub ficticio. Ubuntu Server actúa como sistema principal. WordPress publica el catálogo y MariaDB guarda su información. Los dos servicios se ejecutan en contenedores separados. SSH permite administrar Ubuntu y Suricata registra y detecta tráfico.
+
+## Por qué se utiliza WordPress
+
+WordPress es la aplicación trabajada en clase. Su imagen oficial admite las variables necesarias para conectarse a MariaDB, por lo que la infraestructura se puede describir con un `docker-compose.yml` sencillo y reproducible.
+
+## Docker Compose
+
+`docker-compose.yml` describe los servicios, redes, volúmenes y variables. `docker compose up -d` lee ese archivo y crea la infraestructura en segundo plano. WordPress y MariaDB son servicios independientes.
+
+## Puerto 8080
+
+La relación `8080:80` significa que el puerto 8080 de Ubuntu conduce al puerto 80 del contenedor WordPress. La web se abre con `http://IP_DE_LA_VM:8080`.
+
+## Base de datos interna
+
+MariaDB no tiene una sección `ports`, por lo que el puerto 3306 no se publica en Ubuntu. WordPress utiliza `db:3306`: `db` es el nombre del servicio que Docker resuelve dentro de la red backend.
+
+## Redes
+
+La red frontend contiene WordPress. La red backend contiene WordPress y MariaDB. De este modo, la base de datos se comunica con la aplicación sin quedar publicada en el host.
+
+## Volúmenes
+
+Un contenedor se puede borrar y recrear. El volumen conserva los datos fuera del ciclo de vida del contenedor. La prueba E11 recreó los servicios sin utilizar `down -v` y mantuvo la instalación de WordPress.
+
+## Registros
+
+| Fuente | Consulta | Qué aporta |
+|---|---|---|
+| SSH | `journalctl -u ssh` | Hora, IP, usuario y resultado |
+| WordPress/Apache | `docker logs rewind-wordpress` | IP, método, ruta y código HTTP |
+| MariaDB | `docker logs rewind-db` | Inicio, estado y errores |
+| Docker | `docker compose ps` y `docker compose logs` | Estado y salida de los servicios |
+| Suricata | `fast.log` y `eve.json` | Alertas breves y eventos JSON |
+
+## Suricata
+
+Suricata es un IDS: observa el tráfico y genera eventos o alertas, pero no bloquea. `HOME_NET` representa la IP protegida. La regla propia detecta solicitudes de ping ICMP hacia esa IP. El ping de prueba genera una alerta, pero una alerta no se considera automáticamente un incidente.
+
+## Evento, alerta e incidente
+
+- **Evento:** actividad registrada, por ejemplo una petición web.
+- **Alerta:** evento que coincide con una regla, por ejemplo el ping con SID 1000001.
+- **Incidente:** situación confirmada después de analizar contexto, impacto y alcance.
+
+## Cómo explicar la prueba completa
+
+1. Se comprueba que Ubuntu, la red y la hora son correctos.
+2. Se verifica que SSH, Docker y Suricata están activos.
+3. Docker Compose mantiene WordPress y MariaDB en contenedores separados.
+4. Se localizan un login correcto, uno incorrecto, una web 200 y una web 404.
+5. Se valida Suricata y se genera una alerta de ping desde otra máquina.
+6. Se ejecuta Nmap desde la Kali autorizada y se comparan sus resultados con EVE.
+7. Se recrean los contenedores y se comprueba que los volúmenes conservan los datos.
+
+![Resumen de contenedores](evidencias/PF88/capturas/E04.png)
+
+![Resumen de detección](evidencias/PF88/capturas/E09.png)
