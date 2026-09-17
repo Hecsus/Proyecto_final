@@ -266,7 +266,7 @@ sysctl kernel.printk
 sudo journalctl -k -b --no-pager | grep -i 'idmapped layers'
 ```
 
-`VC Keymap` y `X11 Layout` deben mostrar `es`. El aviso de OverlayFS puede seguir en el journal porque se conserva como evidencia técnica, pero ya no aparece sobre el prompt de login. Es un aviso de una función opcional y no impide que Docker funcione.
+`VC Keymap` y `X11 Layout` deben mostrar `es`. El aviso de OverlayFS puede seguir en el journal porque se conserva como evidencia técnica, pero ya no aparece sobre el prompt de login. En las pruebas realizadas, este aviso no impidió que Docker funcionara.
 
 ## 18. Correlacionar Apache y Suricata
 
@@ -284,7 +284,7 @@ sudo docker logs rewind-wordpress 2>&1 | grep pf88-correlacion
 sudo jq -c 'select(.event_type=="http") | select(.http.url | contains("pf88-correlacion")) | {timestamp,src_ip,dest_ip,dest_port,http}' /var/log/suricata/eve.json
 ```
 
-Compara ruta, IP y hora. Apache escribe UTC (`+0000`) y Suricata CEST (`+0200`) durante las pruebas: son el mismo instante con dos horas de diferencia. No sumes eventos de todo el historial para atribuirlos a un único Nmap. En E15 se filtra `flow.start`, porque Suricata puede escribir el resumen de un flujo más tarde.
+Compara ruta, IP, resultado y hora. En E13, Apache escribe UTC (`+0000`) y Suricata CEST (`+0200`). Al convertir las horas a la misma zona, coinciden en el mismo segundo. Si repites la prueba, comprueba la zona horaria indicada en cada registro. No sumes eventos de todo el historial para atribuirlos a un único Nmap. En E15 se filtra `flow.start`, porque Suricata puede escribir el resumen de un flujo más tarde.
 
 ## 19. Conservar y limitar los logs
 
@@ -294,7 +294,7 @@ Antes de eliminar o recrear contenedores:
 bash scripts/05_guardar_registros.sh
 ```
 
-Se exportan logs web/DB, journal de servicios, fast.log y eve.json a `private/registros/FECHA_HORA`. Se genera y comprueba SHA256. La copia de un log activo puede terminar con la última línea incompleta; el hash verifica los bytes conservados, no que exista una instantánea atómica de todos los servicios.
+Se exportan logs web/DB, journal de servicios, fast.log y eve.json a `private/registros/FECHA_HORA`. Se genera y comprueba SHA256. Si el servicio sigue escribiendo mientras se copia un log, la última línea puede quedar incompleta. SHA256 comprueba que la copia guardada no ha cambiado; no garantiza que todos los registros se hayan copiado en el mismo instante.
 
 Desde PowerShell, copia fuera de la VM la carpeta creada:
 

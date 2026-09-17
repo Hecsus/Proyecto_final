@@ -2,7 +2,7 @@
 
 ## Máquina virtual
 
-La VM utiliza Ubuntu Server 22.04.5 LTS, kernel 5.15.0-191, 1 vCPU, 2 GB de RAM, disco máximo de 12 GB y red NAT. El disco queda por debajo del máximo de 20 GB indicado en el proyecto y deja espacio suficiente para las fases siguientes.
+La VM utiliza Ubuntu Server 22.04.5 LTS, kernel 5.15.0-191, 1 vCPU, 2 GB de RAM, disco máximo de 12 GB y red NAT. El disco queda por debajo del máximo de 20 GB indicado en el proyecto. Durante PF88 se utilizaron aproximadamente 4 GB; en las fases siguientes habrá que revisar el espacio disponible.
 
 ![Sistema y recursos](evidencias/PF88/capturas/E01.png)
 
@@ -40,7 +40,7 @@ Cliente -> 8080 -> WordPress ----> wordpress_data
 
 WordPress pertenece a frontend y backend; MariaDB pertenece a backend. Las redes no son servicios atravesados en serie. frontend se reserva para incorporar el proxy en PF89. Actualmente Docker publica directamente Apache.
 
-La separación evita publicar la base de datos. Los volúmenes `rewind_wordpress_data` y `rewind_db_data` mantienen los datos aunque se eliminen y creen de nuevo los contenedores.
+La base de datos no se publica porque su servicio no tiene una sección `ports`; WordPress accede a ella por la red backend. Los volúmenes `rewind_wordpress_data` y `rewind_db_data` mantienen los datos aunque se eliminen y creen de nuevo los contenedores.
 
 ![Redes y volúmenes](evidencias/PF88/capturas/E05.png)
 

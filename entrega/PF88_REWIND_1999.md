@@ -3,7 +3,8 @@
 ## Primera entrega del proyecto integrado de ciberseguridad — MF0488_3
 
 **Alumno:** Daniel León Martínez  
-**Modalidad:** Individual  
+**Modalidad:** Individual
+
 ## 1. Descripción del proyecto
 
 REWIND 1999 representa el servidor de un pequeño videoclub ficticio. Su servicio principal es una instalación de WordPress que puede utilizarse como catálogo de películas. WordPress se ejecuta en un contenedor Docker y guarda su información en MariaDB, situada en otro contenedor.
@@ -54,7 +55,7 @@ En PF88 se busca construir una base estable, identificar las fuentes de registro
 
 WordPress pertenece a las redes `rewind_frontend` y `rewind_backend`. MariaDB solo pertenece a `rewind_backend`. La base de datos puede comunicarse con WordPress mediante el nombre de servicio `db`, pero su puerto 3306 no está publicado en Ubuntu.
 
-Los volúmenes `rewind_wordpress_data` y `rewind_db_data` mantienen los archivos y tablas fuera del ciclo de vida de los contenedores.
+Los volúmenes `rewind_wordpress_data` y `rewind_db_data` conservan los archivos de WordPress y los datos de MariaDB cuando se recrean los contenedores sin borrar esos volúmenes.
 
 ## 4. Componentes y puertos
 
@@ -81,11 +82,26 @@ Durante PF88 se utiliza HTTP. El proxy inverso, los certificados y HTTPS pertene
 |---|---|---|
 | Ubuntu | `journalctl` | Servicios, errores y actividad del sistema |
 | SSH | `journalctl -u ssh` | Hora, IP, usuario y resultado de autenticación |
-| WordPress/Apache | `docker logs rewind-wordpress` | IP, hora, método, ruta y código HTTP |
-| MariaDB | `docker logs rewind-db` | Arranque, estado y errores de la base de datos |
-| Docker Compose | `docker compose ps` y `docker compose logs` | Estado y registros de los servicios |
+| WordPress/Apache | `sudo docker logs rewind-wordpress` | IP, hora, método, ruta y código HTTP |
+| MariaDB | `sudo docker logs rewind-db` | Arranque, estado y errores de la base de datos |
+| Docker Compose | `sudo docker compose ps` y `sudo docker compose logs` | Estado y registros de los servicios |
 | Suricata | `/var/log/suricata/fast.log` | Alertas resumidas |
 | Suricata | `/var/log/suricata/eve.json` | Eventos estructurados en JSON |
+
+### Mapa de evidencias
+
+| Acción | URL donde buscar (ruta o consulta) |
+|---|---|
+| Inicio, parada o error de un servicio Linux | `sudo journalctl -u SERVICIO` |
+| Login SSH correcto o incorrecto | `sudo journalctl -u ssh` |
+| Petición web correcta o error 404 | `sudo docker logs rewind-wordpress` |
+| Arranque o error de la base de datos | `sudo docker logs rewind-db` |
+| Salida de los servicios Docker | `sudo docker compose logs` |
+| Inicio, parada o reinicio de un contenedor | `sudo docker events` durante la prueba; salida guardada en E14 |
+| Ping que coincide con la regla propia | `/var/log/suricata/fast.log` y `/var/log/suricata/eve.json` |
+| Tráfico del escaneo Nmap | `/var/log/suricata/eve.json` y la salida guardada de Nmap |
+
+En este laboratorio se consultan los accesos SSH en el journal del sistema. La columna indica dónde buscar cada evidencia: puede ser una ruta de archivo o un comando, no necesariamente una dirección web.
 
 ## 6. Línea base
 
@@ -97,7 +113,7 @@ Durante PF88 se utiliza HTTP. El proxy inverso, los certificados y HTTPS pertene
 | Web 404 | Log de Apache | Registrada | Método GET, ruta inexistente, código 404 e IP |
 | Docker | Docker events y logs | Registrada | E14 conserva parada, arranque y reinicio del contenedor; respuesta final HTTP 200 |
 | Ping | `fast.log` y `eve.json` | Alerta y registro | IP origen, destino, mensaje, hora y SID |
-| Nmap | Nmap y Suricata EVE | Registrada | 22 y 8080 abiertos; E15 acota 1000 flujos a la IP y hora del escaneo, sin alerta específica |
+| Nmap | Nmap y Suricata EVE | Registrada | 22 y 8080 abiertos; E15 selecciona 1000 flujos por las IP y el intervalo del escaneo, sin alerta específica |
 
 Un **evento** es una actividad que queda registrada. Una **alerta** aparece cuando el tráfico coincide con una regla. Un **incidente** requiere analizar el contexto y el impacto. El ping utilizado en estas pruebas genera una alerta, pero no constituye por sí solo un incidente.
 
@@ -114,6 +130,7 @@ alert icmp any any -> $HOME_NET any (msg:"PF88 - Ping detectado"; itype:8; sid:1
 | `any any` | Cualquier dirección y puerto de origen |
 | `->` | Dirección del tráfico hacia el destino |
 | `$HOME_NET` | Equipo protegido; durante la prueba fue `192.168.133.133/32` |
+| `any` de destino | Sin restricción de puerto; ICMP no utiliza puertos TCP/UDP |
 | `itype:8` | Solicitud ICMP Echo Request |
 | `msg` | Texto que aparece en el registro |
 | `sid:1000001` | Identificador único de la regla |
@@ -127,24 +144,32 @@ sudo suricata -T -c /etc/suricata/suricata.yaml
 
 ## Correlación comprobada
 
-| Fuente | IP origen | Acción y resultado |
-|---|---|---|
-| Apache | 192.168.133.1 | GET a la ruta de prueba de E13; HTTP 404 |
-| Suricata HTTP | 192.168.133.1 | Misma ruta; destino 192.168.133.133:8080; HTTP 404 |
+| Fuente | Hora original | IP origen | Acción y resultado |
+|---|---|---|---|
+| Apache | 16/09/2026 22:49:40 UTC | 192.168.133.1 | GET /pf88-correlacion-20260917-004939; HTTP 404 |
+| Suricata HTTP | 17/09/2026 00:49:40.640653 CEST | 192.168.133.1 | Misma ruta; destino 192.168.133.133:8080; HTTP 404 |
 
-Las marcas temporales de las evidencias corresponden al mismo instante al normalizar sus zonas horarias. Coinciden origen, ruta y resultado: ambas fuentes registraron la petición de prueba realizada desde Windows. Es una respuesta 404 deliberada del laboratorio, no un incidente confirmado.
+Correlacionar significa comparar registros de distintas fuentes para relacionarlos con una misma acción. En esta prueba se pidió desde Windows una página inexistente. Apache y Suricata guardaron la misma IP de origen, ruta y respuesta 404.
+
+Apache usa UTC y Suricata usa CEST en esta captura. CEST lleva dos horas de adelanto; por eso también cambia el día al pasar de un registro al otro. Al convertir ambas horas a la misma zona, coinciden en el mismo segundo. Suricata muestra además fracciones de segundo. Estos datos permiten relacionar los dos registros con la petición de prueba. La respuesta 404 era esperada y no demuestra un incidente.
 
 ## Reconocimiento y límites de la evidencia
 
-El Nmap se ejecutó desde Kali 192.168.133.129 a Ubuntu 192.168.133.133 y encontró 22 y 8080 abiertos. La revisión E15 selecciona los flujos iniciados durante el intervalo del escaneo, según el informe de Nmap. EVE conserva 1000 eventos flow hacia 1000 puertos, compatibles con esa ejecución. No aparecen eventos DNS ni alertas en esa selección. Los 12 DNS y 2012 flujos de E10 eran totales históricos y no se atribuyen al escaneo.
+Se ejecutó Nmap desde Kali `192.168.133.129` contra Ubuntu `192.168.133.133`. El resultado mostró los puertos 22 y 8080 abiertos. En E15 se seleccionaron los registros de Suricata que coinciden con las IP y el intervalo de la prueba. Aparecen 1000 registros de tipo `flow` hacia 1000 puertos. Un flujo es un resumen del tráfico intercambiado entre dos equipos. Estos registros son compatibles con el escaneo.
 
-El journal SSH no muestra entradas en ese intervalo. El log web completo de ese momento no se conserva tras la recreación anterior de los contenedores; por ello no se concluye que no existieran eventos web. Ahora se exportan los logs antes de recrear contenedores.
+En esa selección no aparecen eventos DNS ni alertas. La captura E10 muestra también un recuento acumulado de 12 eventos DNS y 2012 flujos; ese recuento incluye actividad anterior y no se puede atribuir entero a Nmap. E15 permite limitar la comparación a la prueba. El enunciado no exige una alerta específica de Nmap, sino explicar qué información queda registrada.
+
+La consulta del registro de SSH no mostró entradas durante el escaneo. El registro web completo de ese momento se perdió al recrear los contenedores y no se puede comprobar toda la actividad web de esa prueba. Esto no permite afirmar que no hubiera actividad. Para evitar esa pérdida, el procedimiento incluye guardar los logs antes de recrear los contenedores.
 
 ## Administración y conservación de registros
 
-Se comprobaron `PermitRootLogin no`, Docker con `sudo` y límites `max-size: "10m"` y `max-file: "3"` en ambos contenedores. Las copias privadas de logs se verificaron con SHA256. Los volúmenes conservan los datos de WordPress y MariaDB; los logs de contenedores eliminados requieren una exportación previa. Suricata dispone de logrotate y el journal conserva varios arranques.
+Se comprobó que `PermitRootLogin no` impide entrar directamente como root por SSH. El usuario del laboratorio administra Docker con `sudo`. En ambos contenedores se configuró un límite de 10 MB por archivo de log y un máximo de tres archivos (`max-size: "10m"` y `max-file: "3"`), para controlar el espacio que ocupan.
 
-El reinicio controlado de WordPress registró kill, stop, die, start y restart. El evento kill corresponde a la parada solicitada por Docker; no demuestra un ataque. La web volvió a devolver HTTP 200. Un HTTP 500 transitorio del arranque inicial dio paso a HTTP 200; se añadió una espera explícita de disponibilidad de MariaDB antes de crear WordPress.
+Los volúmenes conservan los datos de WordPress y MariaDB, pero no los logs de un contenedor eliminado. Por eso se guardan copias privadas de los registros. Se verificaron con SHA256, una huella que permite comprobar si el archivo ha cambiado. Suricata utiliza `logrotate` para renovar sus archivos de registro y el registro del sistema conserva información de varios arranques.
+
+Al reiniciar WordPress, Docker registró los eventos `kill`, `stop`, `die`, `start` y `restart`. En esta prueba corresponden a la parada y al arranque del contenedor. El nombre `kill` no significa por sí solo que hubiera un ataque. Después, la web volvió a responder con HTTP 200.
+
+Durante un arranque anterior apareció un error HTTP 500 y después la web respondió con HTTP 200. Para mejorar el arranque se añadió al script una espera: primero comprueba que MariaDB está disponible y después inicia WordPress.
 
 ## 8. Evidencias reales
 
@@ -158,7 +183,7 @@ Ubuntu, el kernel, la arquitectura, el procesador, la memoria y el disco cumplen
 
 ![Red, hora, idioma y teclado](../docs/evidencias/PF88/capturas/E02.png)
 
-La interfaz `ens192` está activa, NTP está sincronizado y la zona horaria, el idioma y el teclado están configurados en español.
+La interfaz `ens192` está activa y NTP mantiene el reloj sincronizado. La zona horaria es `Europe/Madrid`; el idioma y el teclado están configurados en español.
 
 ### E03 — Servicios y puertos
 
@@ -206,7 +231,7 @@ Cuatro solicitudes de ping desde Windows generaron cuatro alertas con el SID `10
 
 ![Nmap desde la máquina Kali autorizada](../docs/evidencias/PF88/capturas/E10.png)
 
-Nmap, ejecutado desde la Kali autorizada `192.168.133.129`, encontró los puertos 22 y 8080 abiertos. E10 muestra totales históricos; E15 los sustituye por una selección de IP y hora. La alerta específica no es obligatoria.
+Nmap, ejecutado desde la Kali autorizada `192.168.133.129`, encontró los puertos 22 y 8080 abiertos. El recuento de E10 incluye actividad anterior; E15 selecciona los registros por las IP y el intervalo del escaneo. La alerta específica no es obligatoria.
 
 ### E11 — Persistencia
 
@@ -260,7 +285,7 @@ Problema -> Hipótesis -> Comprobación -> Solución -> Verificación
 
 ### 9.2 Aviso OverlayFS al arrancar
 
-Al iniciar Ubuntu aparecía `overlayfs: idmapped layers are currently not supported`. Es un aviso del kernel sobre una función opcional de OverlayFS; no impide el arranque ni el funcionamiento de Docker. Se comprobaron los servicios y los contenedores. Después se ajustó el nivel de mensajes de consola para que el aviso siga disponible en `journalctl -k`, pero no se escriba encima del prompt de login.
+Al iniciar Ubuntu aparecía `overlayfs: idmapped layers are currently not supported`. Es un aviso del kernel sobre una función opcional de OverlayFS; en las pruebas realizadas no impidió el arranque ni el funcionamiento de Docker. Se comprobaron los servicios y los contenedores. Después se ajustó el nivel de mensajes de consola para que el aviso siga disponible en `journalctl -k`, pero no se escriba encima del prompt de login.
 
 ### 9.3 Teclado español
 

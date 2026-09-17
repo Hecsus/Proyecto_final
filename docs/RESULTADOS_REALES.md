@@ -18,6 +18,10 @@ Las pruebas se repitieron dentro de la red NAT privada de VMware. La VM protegid
 | E10 | Nmap desde Kali descubre 22 y 8080; EVE contiene tráfico desde Kali | No apareció una alerta específica de Nmap | E15 relaciona los flujos con el intervalo del escaneo |
 | E11 | Antes y después de recrear contenedores hay un usuario, `REWIND 1999` y HTTP 200 | Los datos sobrevivieron porque los volúmenes no se eliminaron | La persistencia está comprobada |
 | E12 | El navegador muestra `REWIND 1999` en español | La aplicación es accesible desde Windows | WordPress funciona correctamente |
+| E13 | Apache y Suricata registran la misma IP, ruta y HTTP 404 | Las horas coinciden en el mismo segundo al convertir la zona horaria | Dos fuentes permiten relacionar la petición |
+| E14 | Reinicio registrado, respuesta HTTP 200, límites de logs y root por SSH deshabilitado | Los cambios se comprobaron en los servicios | Se conserva la actividad y se limita el acceso directo de root |
+| E15 | 1000 flujos hacia 1000 puertos entre las IP del laboratorio durante el escaneo | El recuento se limita a la prueba, no a todo el historial | Hay tráfico compatible con Nmap, sin alerta específica en esa selección |
+| E16 | Portada con tres películas ficticias | WordPress representa la temática del videoclub | La aplicación tiene contenido de laboratorio |
 
 ![Red, hora, idioma y teclado comprobados](evidencias/PF88/capturas/E02.png)
 
@@ -31,7 +35,7 @@ Las pruebas se repitieron dentro de la red NAT privada de VMware. La VM protegid
 | Web 404 | Log de Apache | Registrada | IP, hora, método GET, ruta `/no-existe-pf88` y código 404 |
 | Docker | Docker events y logs | Registrada | E14 conserva parada, arranque y reinicio del contenedor; respuesta final HTTP 200 |
 | Ping | Suricata `fast.log` y `eve.json` | Detectada y registrada | IP origen/destino, mensaje, hora y SID 1000001 |
-| Nmap | Nmap y Suricata EVE | Registrada | 22 y 8080 abiertos; E15 acota 1000 flujos a la IP y hora del escaneo, sin alerta específica |
+| Nmap | Nmap y Suricata EVE | Registrada | 22 y 8080 abiertos; E15 selecciona 1000 flujos por las IP y el intervalo del escaneo, sin alerta específica |
 
 ![Registros SSH reales](evidencias/PF88/capturas/E06.png)
 
@@ -66,7 +70,7 @@ En la primera instalación, Suricata buscaba `suricata.rules`, que no existía, 
 
 ### Mensaje OverlayFS al arrancar
 
-El mensaje `overlayfs: idmapped layers are currently not supported` es un aviso del kernel relacionado con una función opcional de OverlayFS que Docker intenta consultar. No impide arrancar ni afecta a los contenedores. Se comprobó que Docker, WordPress y MariaDB seguían activos. Se ajustó el nivel de mensajes de consola para que el aviso permanezca disponible en `journalctl -k` sin interrumpir la pantalla de login.
+El mensaje `overlayfs: idmapped layers are currently not supported` es un aviso del kernel relacionado con una función opcional de OverlayFS que Docker intenta consultar. En las pruebas realizadas no impidió arrancar ni se observaron fallos en los contenedores asociados a este aviso. Se comprobó que Docker, WordPress y MariaDB seguían activos. Se ajustó el nivel de mensajes de consola para que el aviso permanezca disponible en `journalctl -k` sin interrumpir la pantalla de login.
 
 ### Teclado español
 
@@ -76,22 +80,30 @@ En los tres casos se siguió: problema, hipótesis, comprobación, solución y v
 
 ## Correlación comprobada
 
-| Fuente | IP origen | Acción y resultado |
-|---|---|---|
-| Apache | 192.168.133.1 | GET a la ruta de prueba de E13; HTTP 404 |
-| Suricata HTTP | 192.168.133.1 | Misma ruta; destino 192.168.133.133:8080; HTTP 404 |
+| Fuente | Hora original | IP origen | Acción y resultado |
+|---|---|---|---|
+| Apache | 16/09/2026 22:49:40 UTC | 192.168.133.1 | GET /pf88-correlacion-20260917-004939; HTTP 404 |
+| Suricata HTTP | 17/09/2026 00:49:40.640653 CEST | 192.168.133.1 | Misma ruta; destino 192.168.133.133:8080; HTTP 404 |
 
-Las marcas temporales de las evidencias corresponden al mismo instante al normalizar sus zonas horarias. Coinciden origen, ruta y resultado: ambas fuentes registraron la petición de prueba realizada desde Windows. Es una respuesta 404 deliberada del laboratorio, no un incidente confirmado.
+Correlacionar significa comparar registros de distintas fuentes para relacionarlos con una misma acción. En esta prueba se pidió desde Windows una página inexistente. Apache y Suricata guardaron la misma IP de origen, ruta y respuesta 404.
+
+Apache usa UTC y Suricata usa CEST en esta captura. CEST lleva dos horas de adelanto; por eso también cambia el día al pasar de un registro al otro. Al convertir ambas horas a la misma zona, coinciden en el mismo segundo. Suricata muestra además fracciones de segundo. Estos datos permiten relacionar los dos registros con la petición de prueba. La respuesta 404 era esperada y no demuestra un incidente.
 
 ## Reconocimiento y límites de la evidencia
 
-El Nmap se ejecutó desde Kali 192.168.133.129 a Ubuntu 192.168.133.133 y encontró 22 y 8080 abiertos. La revisión E15 selecciona los flujos iniciados durante el intervalo del escaneo, según el informe de Nmap. EVE conserva 1000 eventos flow hacia 1000 puertos, compatibles con esa ejecución. No aparecen eventos DNS ni alertas en esa selección. Los 12 DNS y 2012 flujos de E10 eran totales históricos y no se atribuyen al escaneo.
+Se ejecutó Nmap desde Kali `192.168.133.129` contra Ubuntu `192.168.133.133`. El resultado mostró los puertos 22 y 8080 abiertos. En E15 se seleccionaron los registros de Suricata que coinciden con las IP y el intervalo de la prueba. Aparecen 1000 registros de tipo `flow` hacia 1000 puertos. Un flujo es un resumen del tráfico intercambiado entre dos equipos. Estos registros son compatibles con el escaneo.
 
-El journal SSH no muestra entradas en ese intervalo. El log web completo de ese momento no se conserva tras la recreación anterior de los contenedores; por ello no se concluye que no existieran eventos web. Ahora se exportan los logs antes de recrear contenedores.
+En esa selección no aparecen eventos DNS ni alertas. La captura E10 muestra también un recuento acumulado de 12 eventos DNS y 2012 flujos; ese recuento incluye actividad anterior y no se puede atribuir entero a Nmap. E15 permite limitar la comparación a la prueba. El enunciado no exige una alerta específica de Nmap, sino explicar qué información queda registrada.
+
+La consulta del registro de SSH no mostró entradas durante el escaneo. El registro web completo de ese momento se perdió al recrear los contenedores y no se puede comprobar toda la actividad web de esa prueba. Esto no permite afirmar que no hubiera actividad. Para evitar esa pérdida, el procedimiento incluye guardar los logs antes de recrear los contenedores.
 
 ## Administración y conservación de registros
 
-Se comprobaron `PermitRootLogin no`, Docker con `sudo` y límites `max-size: "10m"` y `max-file: "3"` en ambos contenedores. Las copias privadas de logs se verificaron con SHA256. Los volúmenes conservan los datos de WordPress y MariaDB; los logs de contenedores eliminados requieren una exportación previa. Suricata dispone de logrotate y el journal conserva varios arranques.
+Se comprobó que `PermitRootLogin no` impide entrar directamente como root por SSH. El usuario del laboratorio administra Docker con `sudo`. En ambos contenedores se configuró un límite de 10 MB por archivo de log y un máximo de tres archivos (`max-size: "10m"` y `max-file: "3"`), para controlar el espacio que ocupan.
 
-El reinicio controlado de WordPress registró kill, stop, die, start y restart. El evento kill corresponde a la parada solicitada por Docker; no demuestra un ataque. La web volvió a devolver HTTP 200. Un HTTP 500 transitorio del arranque inicial dio paso a HTTP 200; se añadió una espera explícita de disponibilidad de MariaDB antes de crear WordPress.
+Los volúmenes conservan los datos de WordPress y MariaDB, pero no los logs de un contenedor eliminado. Por eso se guardan copias privadas de los registros. Se verificaron con SHA256, una huella que permite comprobar si el archivo ha cambiado. Suricata utiliza `logrotate` para renovar sus archivos de registro y el registro del sistema conserva información de varios arranques.
+
+Al reiniciar WordPress, Docker registró los eventos `kill`, `stop`, `die`, `start` y `restart`. En esta prueba corresponden a la parada y al arranque del contenedor. El nombre `kill` no significa por sí solo que hubiera un ataque. Después, la web volvió a responder con HTTP 200.
+
+Durante un arranque anterior apareció un error HTTP 500 y después la web respondió con HTTP 200. Para mejorar el arranque se añadió al script una espera: primero comprueba que MariaDB está disponible y después inicia WordPress.
 
