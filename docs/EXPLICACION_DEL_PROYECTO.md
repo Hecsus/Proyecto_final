@@ -35,7 +35,7 @@ Un contenedor se puede borrar y recrear. El volumen conserva los datos fuera del
 | SSH | `journalctl -u ssh` | Hora, IP, usuario y resultado |
 | WordPress/Apache | `docker logs rewind-wordpress` | IP, método, ruta y código HTTP |
 | MariaDB | `docker logs rewind-db` | Inicio, estado y errores |
-| Docker | Docker events y logs | Registrada | E14 conserva parada, arranque y reinicio del contenedor; respuesta final HTTP 200 |
+| Docker | `sudo docker events` y logs | E14 conserva parada, arranque y reinicio; respuesta final HTTP 200 |
 | Suricata | `fast.log` y `eve.json` | Alertas breves y eventos JSON |
 
 ## Suricata
