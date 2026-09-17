@@ -31,16 +31,14 @@ WordPress localiza la base de datos mediante `db:3306`. `db` es el nombre intern
 ## Redes y volúmenes
 
 ```text
-Cliente -> puerto 8080 -> WordPress
-                            |
-                 rewind_frontend
-                            |
-                 rewind_backend
-                            |
-                         MariaDB
-                            |
-                    rewind_db_data
+Cliente -> 8080 -> WordPress ----> wordpress_data
+                    |    |
+       frontend <---+    +---> backend <--- MariaDB
+                                             |
+                                          db_data
 ```
+
+WordPress pertenece a frontend y backend; MariaDB pertenece a backend. Las redes no son servicios atravesados en serie. frontend se reserva para incorporar el proxy en PF89. Actualmente Docker publica directamente Apache.
 
 La separación evita publicar la base de datos. Los volúmenes `rewind_wordpress_data` y `rewind_db_data` mantienen los datos aunque se eliminen y creen de nuevo los contenedores.
 

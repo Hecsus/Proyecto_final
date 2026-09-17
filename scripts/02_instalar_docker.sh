@@ -19,9 +19,7 @@ EOF
 sudo apt update
 sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 sudo systemctl enable --now docker
-sudo usermod -aG docker "$USER"
 
-echo "Docker instalado. Cierra la sesión y vuelve a entrar para usarlo sin sudo."
-docker --version
-docker compose version
-
+echo 'Docker instalado. Utiliza sudo para administrar los contenedores.'
+sudo docker --version
+sudo docker compose version

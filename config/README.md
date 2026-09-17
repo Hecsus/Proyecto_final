@@ -1,11 +1,5 @@
-# Configuración
+# Configuración del host
 
-Las configuraciones del host se aplican mediante los scripts de `scripts/`:
+`00-pf88-ssh.conf` establece `PermitRootLogin no`. El script de instalación lo copia a `/etc/ssh/sshd_config.d/00-pf88.conf`, valida con `sshd -t` y recarga SSH. La administración se realiza con un usuario normal y sudo.
 
-- OpenSSH se administra como servicio de Ubuntu.
-- Docker Engine y el complemento Compose se instalan en el host.
-- Suricata usa `/etc/suricata/suricata.yaml` y la regla pública `suricata/local.rules`.
-- Las contraseñas reales se guardan en `.env`, que está excluido de Git; `.env.example` solo contiene valores de ejemplo.
-
-Esta carpeta documenta el propósito de la configuración sin copiar archivos completos de `/etc` ni publicar secretos.
-
+Docker Compose contiene redes, volúmenes y límites de logs. Las contraseñas pertenecen únicamente al `.env` privado.

@@ -66,3 +66,27 @@ Las evidencias se regeneraron el **16 de septiembre de 2026** con resultados rea
 ![Portada de REWIND 1999](evidencias/PF88/capturas/E12-web-wordpress.png)
 
 La interpretación y la conclusión de cada prueba se explican en [Resultados reales](RESULTADOS_REALES.md).
+
+## E13 — Correlación HTTP
+
+Ampliación del 17 de septiembre de 2026.
+
+![Correlación HTTP](evidencias/PF88/capturas/E13.png)
+
+## E14 — SSH, logs y reinicio
+
+Ampliación del 17 de septiembre de 2026.
+
+![SSH, logs y reinicio](evidencias/PF88/capturas/E14.png)
+
+## E15 — Nmap filtrado
+
+Ampliación del 17 de septiembre de 2026.
+
+![Nmap filtrado](evidencias/PF88/capturas/E15.png)
+
+## E16 — Catálogo del videoclub
+
+Ampliación del 17 de septiembre de 2026.
+
+![Catálogo del videoclub](evidencias/PF88/capturas/E16.png)

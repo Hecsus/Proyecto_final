@@ -3,6 +3,11 @@ services:
     image: mariadb:11.4
     container_name: rewind-db
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     environment:
       MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
       MARIADB_DATABASE: ${MARIADB_DATABASE}
@@ -17,6 +22,11 @@ services:
     image: wordpress:7.0.2-php8.3-apache
     container_name: rewind-wordpress
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     depends_on:
       - db
     ports:
