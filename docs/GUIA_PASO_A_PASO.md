@@ -284,7 +284,7 @@ sudo docker logs rewind-wordpress 2>&1 | grep pf88-correlacion
 sudo jq -c 'select(.event_type=="http") | select(.http.url | contains("pf88-correlacion")) | {timestamp,src_ip,dest_ip,dest_port,http}' /var/log/suricata/eve.json
 ```
 
-Compara ruta, IP y hora. Apache escribe UTC (`+0000`) y Suricata CEST (`+0200`) durante septiembre: son el mismo instante con dos horas de diferencia. No sumes eventos de todo el historial para atribuirlos a un único Nmap. En E15 se filtra `flow.start`, porque Suricata puede escribir el resumen de un flujo más tarde.
+Compara ruta, IP y hora. Apache escribe UTC (`+0000`) y Suricata CEST (`+0200`) durante las pruebas: son el mismo instante con dos horas de diferencia. No sumes eventos de todo el historial para atribuirlos a un único Nmap. En E15 se filtra `flow.start`, porque Suricata puede escribir el resumen de un flujo más tarde.
 
 ## 19. Conservar y limitar los logs
 

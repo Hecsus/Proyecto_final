@@ -1,6 +1,6 @@
 # Evidencias PF88
 
-Las evidencias se regeneraron el **16 de septiembre de 2026** con resultados reales de la VM. Cada captura contiene el nombre de la prueba, la fecha y la salida obtenida. No se muestran contraseñas ni el archivo `.env`.
+Las evidencias se regeneraron con resultados reales de la VM. Cada captura contiene el nombre de la prueba, la fecha y la salida obtenida. No se muestran contraseñas ni el archivo `.env`.
 
 | ID | Prueba | Fuente | Estado |
 |---|---|---|---|
@@ -69,24 +69,24 @@ La interpretación y la conclusión de cada prueba se explican en [Resultados re
 
 ## E13 — Correlación HTTP
 
-Ampliación del 17 de septiembre de 2026.
+Evidencia complementaria.
 
 ![Correlación HTTP](evidencias/PF88/capturas/E13.png)
 
 ## E14 — SSH, logs y reinicio
 
-Ampliación del 17 de septiembre de 2026.
+Evidencia complementaria.
 
 ![SSH, logs y reinicio](evidencias/PF88/capturas/E14.png)
 
 ## E15 — Nmap filtrado
 
-Ampliación del 17 de septiembre de 2026.
+Evidencia complementaria.
 
 ![Nmap filtrado](evidencias/PF88/capturas/E15.png)
 
 ## E16 — Catálogo del videoclub
 
-Ampliación del 17 de septiembre de 2026.
+Evidencia complementaria.
 
 ![Catálogo del videoclub](evidencias/PF88/capturas/E16.png)
