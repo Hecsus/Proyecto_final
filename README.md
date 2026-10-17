@@ -1,3 +1,10 @@
+# REWIND 1999 — Preparación PF89
+
+Esta rama prepara las dos primeras fases publicadas de MF0489, partiendo de PF88. La entrega y las evidencias de PF88 que aparecen debajo se conservan como antecedentes; no son pruebas de HTTPS ni de la PKI.
+
+Consulta el [índice de PF89](docs/mf0489/README.md), el [diseño de arquitectura](docs/mf0489/fase1-arquitectura.md) y la [guía de PKI](docs/mf0489/fase2-pki.md). El diseño y el procedimiento están preparados; la generación de certificados y las verificaciones siguen pendientes. Las fases 3 a 5 se incorporarán cuando se publiquen.
+
+---
 # REWIND 1999 — Proyecto PF88
 
 Primera entrega del proyecto integrado de ciberseguridad del módulo **MF0488_3**. Se preparó una línea base con pruebas reales dentro de una red NAT privada de VMware.

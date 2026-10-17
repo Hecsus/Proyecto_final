@@ -34,3 +34,9 @@ __pycache__/
 *.exe
 *.msi
 *.iso
+
+# PKI PF89: secretos y contenedores de claves
+**/*.key
+**/private/
+*.p12
+*.pfx

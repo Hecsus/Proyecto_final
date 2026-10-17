@@ -1,0 +1,193 @@
+# Fase 2 — Preparación de la PKI con OpenSSL
+
+Proyecto REWIND 1999 · Daniel León Martínez · Individual.
+
+**Estado: procedimiento preparado, pendiente de ejecutar.** No se han generado claves ni certificados. Los comandos siguientes son los pasos previstos, no evidencias de resultados obtenidos. Primero hay que comprobar el arranque de la copia PF89 y disponer de un entorno Linux independiente para la CA.
+
+## 1. Qué vamos a construir
+
+Una PKI permite identificar al servidor mediante un certificado firmado por una autoridad certificadora (CA). La CA del laboratorio será nuestra emisora. El navegador necesitará confiar en su certificado público para validar la web sin excepciones.
+
+| Entorno | Función | Archivos |
+|---|---|---|
+| A: administración Linux independiente | Crear la CA y firmar solicitudes | ca.key privada, ca.crt, CSR recibidas y certificados emitidos |
+| B: Ubuntu de PF89 | Crear la clave y solicitud del servidor; alojar después HTTPS | servidor.key privada, servidor.csr, servidor.crt y ca.crt |
+
+A queda fuera de la VM del proyecto. Nunca se copia `ca.key` a B. Tampoco se envía `servidor.key` a A. La CSR contiene la clave pública y los datos solicitados, no la clave privada.
+
+El nombre propuesto es `videoclub.rewind.test`, utilizado de forma coherente en el CN y el SAN. Es un nombre del laboratorio. La resolución del nombre en el cliente se configurará cuando se prepare HTTPS; emitir un certificado no crea un registro DNS.
+
+| Elemento | Selección | Motivo |
+|---|---|---|
+| Clave CA | RSA 4096, cifrada con AES-256 | Requisito del ejercicio; proteger la clave de firma |
+| Clave servidor | RSA 3072, permiso 600 | Requisito del ejercicio; acceso restringido al propietario |
+| Firma | SHA-256 | Algoritmo indicado en el procedimiento |
+| Vigencia CA / servidor | 3650 / 365 días | Valores del laboratorio; revisar las fechas reales al emitir |
+| SAN | DNS:videoclub.rewind.test | Nombre que debe comprobar el cliente |
+
+## 2. Comprobación inicial en A y B
+
+Ejecutar en ambos entornos:
+
+```bash
+openssl version
+date -Is
+```
+
+Guardar la salida real en las evidencias, identificando el entorno. Comprobar que el reloj es correcto: una fecha incorrecta puede hacer que un certificado parezca caducado o todavía no válido. Si OpenSSL no está instalado, instalarlo mediante los paquetes de Ubuntu antes de continuar.
+
+## 3. Crear la CA en A
+
+Usar una cuenta de administración del laboratorio, sin ejecutar estos pasos en B:
+
+```bash
+umask 077
+mkdir -p ~/ca_root-pki/ca/{private,solicitudes,emitidos}
+cd ~/ca_root-pki/ca
+chmod 700 private
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 \
+  -aes-256-cbc -out private/ca.key
+chmod 440 private/ca.key
+openssl pkey -in private/ca.key -check -noout
+```
+
+OpenSSL pedirá una contraseña para cifrar la clave. Se guardará por separado y no aparecerá en capturas ni en GitHub. El directorio privado tiene permiso 700 y pertenece a la cuenta de la CA. El permiso 440 permite lectura al propietario y al grupo; ese grupo debe ser exclusivo y no incluir otros alumnos.
+
+Crear el certificado raíz:
+
+```bash
+openssl req -new -x509 -sha256 -days 3650 \
+  -key private/ca.key -out ca.crt \
+  -subj '/C=ES/O=REWIND 1999/CN=REWIND 1999 CA de laboratorio' \
+  -addext 'basicConstraints=critical,CA:TRUE,pathlen:0' \
+  -addext 'keyUsage=critical,keyCertSign,cRLSign' \
+  -addext 'subjectKeyIdentifier=hash'
+openssl x509 -in ca.crt -text -noout
+openssl verify -CAfile ca.crt ca.crt
+```
+
+En un certificado raíz autofirmado, Subject e Issuer coinciden. `CA:TRUE` permite actuar como CA; `keyCertSign` permite firmar certificados. La verificación anterior comprueba el certificado usando esa CA como confianza explícita: no instala confianza en el navegador.
+
+## 4. Crear la clave y la CSR en B
+
+En Ubuntu PF89, abrir una sesión de administrador y crear los archivos:
+
+```bash
+sudo -i
+umask 077
+mkdir -p /etc/certificados
+chmod 700 /etc/certificados
+cd /etc/certificados
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out servidor.key
+chmod 600 servidor.key
+openssl pkey -in servidor.key -check -noout
+openssl req -new -sha256 -key servidor.key -out servidor.csr \
+  -subj '/CN=videoclub.rewind.test' \
+  -addext 'subjectAltName=DNS:videoclub.rewind.test'
+openssl req -in servidor.csr -text -noout -verify
+```
+
+La clave del servidor no lleva contraseña para permitir que Nginx arranque sin intervención. Se protege mediante propietario y permisos. La CSR debe mostrar el nombre y SAN correctos y una firma válida. No ejecutar otra vez la generación sobre claves existentes: primero revisar qué archivos existen.
+
+Transferir **solo servidor.csr** a `~/ca_root-pki/ca/solicitudes/` de A mediante SSH/SCP. Las direcciones y cuentas se anotarán después de comprobar ambos entornos. Para transferir sin abrir acceso SSH de root, el administrador puede preparar una copia temporal de la CSR pública en su carpeta personal. No copiar el directorio completo.
+
+## 5. Revisar y firmar en A
+
+```bash
+cd ~/ca_root-pki/ca
+openssl req -in solicitudes/servidor.csr -text -noout -verify
+```
+
+Revisar manualmente que la solicitud pertenece al servidor del laboratorio y pide el nombre acordado. Copiar a esta carpeta el archivo público `pki/servidor.ext` del proyecto. Su contenido es:
+
+```ini
+basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature,keyEncipherment
+extendedKeyUsage=serverAuth
+subjectAltName=DNS:videoclub.rewind.test
+subjectKeyIdentifier=hash
+authorityKeyIdentifier=keyid,issuer
+```
+
+`CA:FALSE` impide utilizar este certificado como CA. `serverAuth` indica su uso para autenticar un servidor TLS. El SAN fija el nombre autorizado por la CA, después de comprobar la solicitud.
+
+```bash
+openssl x509 -req -in solicitudes/servidor.csr \
+  -CA ca.crt -CAkey private/ca.key -CAcreateserial \
+  -out emitidos/servidor.crt -days 365 -sha256 -extfile servidor.ext
+openssl x509 -in emitidos/servidor.crt -text -noout
+```
+
+La contraseña solicitada es la de la clave de la CA. Conservar también el archivo de número de serie que crea OpenSSL. Revisar Subject, Issuer, fechas, SAN, CA:FALSE y uso de servidor TLS.
+
+Devolver únicamente `emitidos/servidor.crt` y `ca.crt` a B. El administrador los instalará en `/etc/certificados/` desde su carpeta de recepción.
+
+## 6. Ubicaciones finales en B
+
+Con los tres archivos ya en `/etc/certificados`, ejecutar como administrador:
+
+```bash
+sudo install -d -m 755 /etc/ssl/mf0489
+sudo install -o root -g root -m 600 /etc/certificados/servidor.key /etc/ssl/private/servidor.key
+sudo install -o root -g root -m 644 /etc/certificados/servidor.crt /etc/ssl/certs/servidor.crt
+sudo install -o root -g root -m 644 /etc/certificados/ca.crt /etc/ssl/mf0489/ca.crt
+sudo stat -c '%U:%G %a %n' /etc/ssl/private/servidor.key /etc/ssl/certs/servidor.crt /etc/ssl/mf0489/ca.crt
+```
+
+Esto prepara los archivos; todavía no instala ni configura Nginx. La copia inicial de la clave también debe permanecer restringida. No mostrar el contenido de ninguna clave privada.
+
+## 7. Verificaciones reales que habrá que conservar
+
+Cadena, finalidad de servidor y nombre correcto:
+
+```bash
+openssl verify -CAfile /etc/ssl/mf0489/ca.crt -purpose sslserver \
+  -verify_hostname videoclub.rewind.test /etc/ssl/certs/servidor.crt
+```
+
+Nombre incorrecto (debe fallar; es una prueba deliberada):
+
+```bash
+openssl verify -CAfile /etc/ssl/mf0489/ca.crt -purpose sslserver \
+  -verify_hostname otro.rewind.test /etc/ssl/certs/servidor.crt
+```
+
+Vigencia y datos del certificado:
+
+```bash
+openssl x509 -in /etc/ssl/certs/servidor.crt -noout -subject -issuer -dates -ext subjectAltName
+openssl x509 -in /etc/ssl/certs/servidor.crt -noout -checkend 0
+```
+
+`-checkend 0` comprueba la caducidad. La verificación completa de la cadena también debe aceptar el inicio de validez y el resto de condiciones.
+
+Comparación de las claves públicas (los dos SHA256 deben coincidir):
+
+```bash
+sudo openssl pkey -in /etc/ssl/private/servidor.key -pubout -outform DER | sha256sum
+openssl x509 -in /etc/ssl/certs/servidor.crt -pubkey -noout | openssl pkey -pubin -outform DER | sha256sum
+```
+
+Estos comandos extraen únicamente la parte pública. Un hash coincidente confirma que certificado y clave corresponden entre sí; no sustituye la verificación de confianza ni de nombre.
+
+## Tabla obligatoria de comprobaciones
+
+| Comprobación | Resultado | Interpretación |
+|---|---|---|
+| CA raíz válida | Pendiente de ejecutar | Se espera que la verificación con ca.crt termine correctamente |
+| Certificado firmado por la CA | Pendiente de ejecutar | La cadena debe verificar usando la CA del laboratorio |
+| SAN correcto | Pendiente de ejecutar | Debe contener DNS:videoclub.rewind.test |
+| Verificación de nombre correcto | Pendiente de ejecutar | Debe aceptar videoclub.rewind.test |
+| Verificación de nombre incorrecto | Pendiente de ejecutar | Debe rechazar otro.rewind.test |
+| Certificado no caducado | Pendiente de ejecutar | Fechas válidas y verificación completa correcta |
+| Clave pública coincidente | Pendiente de ejecutar | Ambos hashes públicos deben coincidir |
+
+No sustituir “Pendiente” por “Correcto” hasta adjuntar la salida real correspondiente. Las evidencias irán en [evidencias/fase2](evidencias/fase2/README.md). Registrar los problemas reales siguiendo: problema, comprobación, solución y verificación. Todavía no existen incidencias de ejecución de esta fase porque no se ha ejecutado.
+
+## Cómo explicarlo
+
+Primero creo una CA fuera del servidor. Después el servidor genera su clave y una solicitud que contiene su clave pública y su nombre. La CA comprueba esa solicitud y firma el certificado. Devuelvo al servidor los certificados públicos y verifico firma, nombre, fechas y coincidencia con su clave. HTTPS se configurará posteriormente con estos archivos.
+
+Los certificados públicos, la CSR y las extensiones pueden documentarse en el repositorio cuando existan y se hayan revisado. Las claves privadas, sus contraseñas, archivos .env y paquetes de claves permanecen fuera de GitHub.
+
+Consulta de opciones: [generación de claves](https://docs.openssl.org/3.0/man1/openssl-genpkey/), [solicitudes y certificados raíz](https://docs.openssl.org/3.0/man1/openssl-req/) y [verificación](https://docs.openssl.org/3.0/man1/openssl-verification-options/).
