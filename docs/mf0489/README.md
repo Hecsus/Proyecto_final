@@ -1,16 +1,33 @@
-# PF89 — Preparación de las fases publicadas
+# PF89 — Plan de trabajo de REWIND 1999
 
-Esta carpeta continúa REWIND 1999 a partir de PF88. La base original se conserva por separado. No se han modificado los servicios de la VM ni generado claves.
+La introducción, rúbrica, cinco fases y sus apartados se han revisado en el campus. Esta carpeta contiene la preparación para ejecutarlas. **Los certificados, HTTPS y pruebas de PF89 todavía están pendientes de ejecución.** Las evidencias de PF88 conservadas en el proyecto corresponden a la primera entrega.
 
-| Fase | Contenido | Estado |
-|---|---|---|
-| 1 | Arquitectura HTTPS, Nginx, redes y CA externa | Diseño preparado; pendiente de revisión en clase |
-| 2 | PKI con OpenSSL | Guía y extensiones preparadas; ejecución y evidencias pendientes |
-| 3, 4 y 5 | Pendiente de publicación | No se presupone su contenido |
+| Fase | Qué haremos | Cómo lo comprobaremos | Estado |
+|---|---|---|---|
+| 1. Arquitectura | Incorporar Nginx, TLS, CA externa, redes y observación de Suricata al esquema | Diagrama y explicación coherentes con WordPress/MariaDB | Diseño preparado |
+| 2. PKI | Crear CA externa y clave/CSR del servidor, firmar e instalar certificados | Tabla de confianza con y sin CA, SAN, nombre erróneo, vigencia y claves coincidentes | Guía actualizada; ejecución pendiente |
+| 3. HTTPS | Añadir Nginx al Compose existente, redirigir HTTP y conservar datos | nginx -t, Compose, curl con CA, OpenSSL y navegación WordPress | Guía y configuración Nginx preparadas; despliegue pendiente |
+| 4. Auditoría y monitorización | Probar TLS, comparar HTTP/HTTPS y correlacionar IDS con logs de Nginx | Tablas, capturas, regla SYN 443 y alerta real | Guía y tablas preparadas; pruebas pendientes |
+| 5. Entrega | Consolidar documentación, recuperación y reproducción | Última revisión del sistema y de lo publicado | Lista preparada; validación pendiente |
 
-- [Fase 1: arquitectura y explicación](fase1-arquitectura.md)
-- [Fase 2: procedimiento PKI y tabla obligatoria](fase2-pki.md)
-- [Evidencias pendientes de fase 2](evidencias/fase2/README.md)
-- [Archivos públicos previstos de PKI](../../pki/README.md)
+## Por dónde empezar
 
-Antes de ejecutar: comprobar la copia de la VM, confirmar su IP y disponer de un entorno Linux externo para la CA. No usar la VM del proyecto como CA. Después se harán los pasos de la guía uno a uno y se anotarán los resultados reales. No es necesario adelantar las fases todavía no publicadas.
+1. Conservar PF88 y comprobar la copia PF89: arranque, IP, WordPress, MariaDB, SSH, Suricata y registros. Revisar correcciones anteriores y disponer de respaldo recuperable antes de modificar.
+2. Elegir el entorno A para la CA: Linux/WSL o una VM de administración separada. No crear la CA en Ubuntu del videoclub. Reutilizar una máquina de laboratorio adecuada si ya existe.
+3. Confirmar el nombre `videoclub.rewind.test` y seguir la fase 2 paso a paso. Usar una carpeta temporal de usuario y proteger las claves con permisos 600.
+4. Solo después de verificar la PKI, aplicar la fase 3 al despliegue real. El Compose principal sigue siendo el de partida; no se ha sustituido por una plantilla nueva.
+5. Ejecutar las pruebas de fase 4 y completar resultados/evidencias; cerrar la documentación y la reproducción en fase 5.
+
+## Guías
+
+- [Orden de ejecución y recuperación](guia-despliegue.md)
+
+- [Fase 1: arquitectura](fase1-arquitectura.md)
+- [Fase 2: PKI y tabla obligatoria](fase2-pki.md)
+- [Fase 3: HTTPS con WordPress y Docker](fase3-https-docker.md)
+- [Fase 4: auditoría TLS y monitorización](fase4-auditoria-tls-monitorizacion.md)
+- [Fase 5: entrega y reproducción](fase5-entrega-final.md)
+- [Cambios de requisitos y rúbrica](revision-requisitos.md)
+- [Archivos públicos de la PKI](../../pki/README.md)
+
+El material del profesor se consulta como referencia; las guías se adaptan a REWIND 1999 y deben poder explicarse. Los resultados se rellenarán únicamente con pruebas reales.

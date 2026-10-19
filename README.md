@@ -1,8 +1,8 @@
 # REWIND 1999 — Preparación PF89
 
-Esta rama prepara las dos primeras fases publicadas de MF0489, partiendo de PF88. La entrega y las evidencias de PF88 que aparecen debajo se conservan como antecedentes; no son pruebas de HTTPS ni de la PKI.
+Esta rama prepara las cinco fases publicadas de MF0489, partiendo de PF88. La entrega y las evidencias de PF88 que aparecen debajo se conservan como antecedentes; no son pruebas de HTTPS ni de la PKI.
 
-Consulta el [índice de PF89](docs/mf0489/README.md), el [diseño de arquitectura](docs/mf0489/fase1-arquitectura.md) y la [guía de PKI](docs/mf0489/fase2-pki.md). El diseño y el procedimiento están preparados; la generación de certificados y las verificaciones siguen pendientes. Las fases 3 a 5 se incorporarán cuando se publiquen.
+Consulta el [índice de PF89](docs/mf0489/README.md), el [diseño de arquitectura](docs/mf0489/fase1-arquitectura.md) y la [guía de PKI](docs/mf0489/fase2-pki.md). El diseño y el procedimiento están preparados; la generación de certificados y las verificaciones siguen pendientes. Las guías de HTTPS, auditoría TLS, monitorización y entrega ya están disponibles en el índice. La configuración de Nginx está preparada; todavía no se ha desplegado.
 
 ---
 # REWIND 1999 — Proyecto PF88

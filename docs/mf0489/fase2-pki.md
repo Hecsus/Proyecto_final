@@ -47,11 +47,11 @@ cd ~/ca_root-pki/ca
 chmod 700 private
 openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 \
   -aes-256-cbc -out private/ca.key
-chmod 440 private/ca.key
+chmod 600 private/ca.key
 openssl pkey -in private/ca.key -check -noout
 ```
 
-OpenSSL pedirá una contraseña para cifrar la clave. Se guardará por separado y no aparecerá en capturas ni en GitHub. El directorio privado tiene permiso 700 y pertenece a la cuenta de la CA. El permiso 440 permite lectura al propietario y al grupo; ese grupo debe ser exclusivo y no incluir otros alumnos.
+OpenSSL pedirá una contraseña para cifrar la clave. Se guardará por separado y no aparecerá en capturas ni en GitHub. El directorio privado tiene permiso 700 y pertenece a la cuenta de la CA. El permiso 600 permite leer y escribir únicamente al propietario, sin acceso para el grupo ni para otros usuarios.
 
 Crear el certificado raíz:
 
@@ -66,18 +66,17 @@ openssl x509 -in ca.crt -text -noout
 openssl verify -CAfile ca.crt ca.crt
 ```
 
-En un certificado raíz autofirmado, Subject e Issuer coinciden. `CA:TRUE` permite actuar como CA; `keyCertSign` permite firmar certificados. La verificación anterior comprueba el certificado usando esa CA como confianza explícita: no instala confianza en el navegador.
+En un certificado raíz autofirmado, Subject e Issuer coinciden. `CA:TRUE` permite actuar como CA; `pathlen:0` impide emitir CA subordinadas en una cadena válida, pero permite firmar certificados de servidor; `keyCertSign` permite firmar certificados. La verificación anterior comprueba el certificado usando esa CA como confianza explícita: no instala confianza en el navegador.
 
 ## 4. Crear la clave y la CSR en B
 
-En Ubuntu PF89, abrir una sesión de administrador y crear los archivos:
+En Ubuntu PF89, trabajar con la cuenta habitual del laboratorio. Crear primero una carpeta temporal de usuario:
 
 ```bash
-sudo -i
 umask 077
-mkdir -p /etc/certificados
-chmod 700 /etc/certificados
-cd /etc/certificados
+mkdir -p ~/mf0489
+chmod 700 ~/mf0489
+cd ~/mf0489
 openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out servidor.key
 chmod 600 servidor.key
 openssl pkey -in servidor.key -check -noout
@@ -89,7 +88,7 @@ openssl req -in servidor.csr -text -noout -verify
 
 La clave del servidor no lleva contraseña para permitir que Nginx arranque sin intervención. Se protege mediante propietario y permisos. La CSR debe mostrar el nombre y SAN correctos y una firma válida. No ejecutar otra vez la generación sobre claves existentes: primero revisar qué archivos existen.
 
-Transferir **solo servidor.csr** a `~/ca_root-pki/ca/solicitudes/` de A mediante SSH/SCP. Las direcciones y cuentas se anotarán después de comprobar ambos entornos. Para transferir sin abrir acceso SSH de root, el administrador puede preparar una copia temporal de la CSR pública en su carpeta personal. No copiar el directorio completo.
+Transferir **solo servidor.csr** a `~/ca_root-pki/ca/solicitudes/` de A mediante SSH/SCP. Las direcciones y cuentas se anotarán después de comprobar ambos entornos. La CSR se encuentra en la carpeta personal del usuario y puede transferirse sin abrir SSH de root. Por ejemplo: `scp ~/mf0489/servidor.csr USUARIO_CA@IP_CA:~/ca_root-pki/ca/solicitudes/`. Sustituir usuario e IP por los comprobados antes de ejecutar. No copiar el directorio completo.
 
 ## 5. Revisar y firmar en A
 
@@ -109,7 +108,7 @@ subjectKeyIdentifier=hash
 authorityKeyIdentifier=keyid,issuer
 ```
 
-`CA:FALSE` impide utilizar este certificado como CA. `serverAuth` indica su uso para autenticar un servidor TLS. El SAN fija el nombre autorizado por la CA, después de comprobar la solicitud.
+`CA:FALSE` indica que este certificado no puede actuar como CA en una cadena válida. `subjectKeyIdentifier` identifica su clave pública y `authorityKeyIdentifier` ayuda a identificar la clave de la CA emisora. `serverAuth` indica su uso para autenticar un servidor TLS. El SAN fija el nombre autorizado por la CA, después de comprobar la solicitud.
 
 ```bash
 openssl x509 -req -in solicitudes/servidor.csr \
@@ -120,17 +119,17 @@ openssl x509 -in emitidos/servidor.crt -text -noout
 
 La contraseña solicitada es la de la clave de la CA. Conservar también el archivo de número de serie que crea OpenSSL. Revisar Subject, Issuer, fechas, SAN, CA:FALSE y uso de servidor TLS.
 
-Devolver únicamente `emitidos/servidor.crt` y `ca.crt` a B. El administrador los instalará en `/etc/certificados/` desde su carpeta de recepción.
+Devolver únicamente `emitidos/servidor.crt` y `ca.crt` a B. Recibirlos en `~/mf0489/`. No crear `/etc/certificados`: el enunciado actualizado utiliza la carpeta personal y luego las rutas definitivas de `/etc/ssl/`.
 
 ## 6. Ubicaciones finales en B
 
-Con los tres archivos ya en `/etc/certificados`, ejecutar como administrador:
+Con los tres archivos ya en `~/mf0489/`, ejecutar desde la cuenta habitual con sudo:
 
 ```bash
 sudo install -d -m 755 /etc/ssl/mf0489
-sudo install -o root -g root -m 600 /etc/certificados/servidor.key /etc/ssl/private/servidor.key
-sudo install -o root -g root -m 644 /etc/certificados/servidor.crt /etc/ssl/certs/servidor.crt
-sudo install -o root -g root -m 644 /etc/certificados/ca.crt /etc/ssl/mf0489/ca.crt
+sudo install -o root -g root -m 600 ~/mf0489/servidor.key /etc/ssl/private/servidor.key
+sudo install -o root -g root -m 644 ~/mf0489/servidor.crt /etc/ssl/certs/servidor.crt
+sudo install -o root -g root -m 644 ~/mf0489/ca.crt /etc/ssl/mf0489/ca.crt
 sudo stat -c '%U:%G %a %n' /etc/ssl/private/servidor.key /etc/ssl/certs/servidor.crt /etc/ssl/mf0489/ca.crt
 ```
 
@@ -138,7 +137,13 @@ Esto prepara los archivos; todavía no instala ni configura Nginx. La copia inic
 
 ## 7. Verificaciones reales que habrá que conservar
 
-Cadena, finalidad de servidor y nombre correcto:
+Antes de indicar nuestra CA, verificar sin añadirla al almacén de confianza:
+
+```bash
+openssl verify -purpose sslserver -verify_hostname videoclub.rewind.test /etc/ssl/certs/servidor.crt
+```
+
+Se espera un fallo si la CA todavía no es de confianza. Registrar el error real: no implica necesariamente una firma incorrecta. Si ya está instalada, documentar esa circunstancia. Después comprobar cadena, finalidad de servidor y nombre correcto:
 
 ```bash
 openssl verify -CAfile /etc/ssl/mf0489/ca.crt -purpose sslserver \
@@ -149,7 +154,7 @@ Nombre incorrecto (debe fallar; es una prueba deliberada):
 
 ```bash
 openssl verify -CAfile /etc/ssl/mf0489/ca.crt -purpose sslserver \
-  -verify_hostname otro.rewind.test /etc/ssl/certs/servidor.crt
+  -verify_hostname servidor-equivocado.test /etc/ssl/certs/servidor.crt
 ```
 
 Vigencia y datos del certificado:
@@ -164,25 +169,35 @@ openssl x509 -in /etc/ssl/certs/servidor.crt -noout -checkend 0
 Comparación de las claves públicas (los dos SHA256 deben coincidir):
 
 ```bash
-sudo openssl pkey -in /etc/ssl/private/servidor.key -pubout -outform DER | sha256sum
-openssl x509 -in /etc/ssl/certs/servidor.crt -pubkey -noout | openssl pkey -pubin -outform DER | sha256sum
+sudo openssl pkey -in /etc/ssl/private/servidor.key -pubout -outform DER | openssl dgst -sha256
+openssl x509 -in /etc/ssl/certs/servidor.crt -pubkey -noout | openssl pkey -pubin -outform DER | openssl dgst -sha256
 ```
 
 Estos comandos extraen únicamente la parte pública. Un hash coincidente confirma que certificado y clave corresponden entre sí; no sustituye la verificación de confianza ni de nombre.
 
 ## Tabla obligatoria de comprobaciones
 
-| Comprobación | Resultado | Interpretación |
+| Comprobación | Resultado real | Interpretación |
 |---|---|---|
-| CA raíz válida | Pendiente de ejecutar | Se espera que la verificación con ca.crt termine correctamente |
-| Certificado firmado por la CA | Pendiente de ejecutar | La cadena debe verificar usando la CA del laboratorio |
-| SAN correcto | Pendiente de ejecutar | Debe contener DNS:videoclub.rewind.test |
-| Verificación de nombre correcto | Pendiente de ejecutar | Debe aceptar videoclub.rewind.test |
-| Verificación de nombre incorrecto | Pendiente de ejecutar | Debe rechazar otro.rewind.test |
-| Certificado no caducado | Pendiente de ejecutar | Fechas válidas y verificación completa correcta |
-| Clave pública coincidente | Pendiente de ejecutar | Ambos hashes públicos deben coincidir |
+| La CA raíz se verifica con su propio certificado | Pendiente de ejecutar | Debe aceptar la raíz usada expresamente como confianza |
+| Verificación sin confiar en la CA | Pendiente de ejecutar | Debe fallar si no se ha instalado previamente su confianza |
+| Certificado verificado con -CAfile | Pendiente de ejecutar | Debe validar cadena, propósito y nombre con nuestra CA |
+| SAN coincide con el DNS elegido | Pendiente de ejecutar | Debe incluir DNS:videoclub.rewind.test |
+| Verificación con DNS incorrecto | Pendiente de ejecutar | Debe rechazar servidor-equivocado.test |
+| Certificado vigente | Pendiente de ejecutar | Comprobar inicio, caducidad y verificación completa |
+| Clave privada y certificado corresponden | Pendiente de ejecutar | Ambos hashes públicos deben coincidir |
 
 No sustituir “Pendiente” por “Correcto” hasta adjuntar la salida real correspondiente. Las evidencias irán en [evidencias/fase2](evidencias/fase2/README.md). Registrar los problemas reales siguiendo: problema, comprobación, solución y verificación. Todavía no existen incidencias de ejecución de esta fase porque no se ha ejecutado.
+
+## Conservar la CSR y retirar la copia temporal de la clave
+
+Solo después de comprobar la clave instalada, sus permisos y la coincidencia con el certificado, retirar la copia temporal:
+
+```bash
+rm ~/mf0489/servidor.key
+```
+
+Conservar `servidor.csr` como evidencia. Nginx usará los archivos de `/etc/ssl/`. Este paso es una instrucción pendiente, no una eliminación ya realizada.
 
 ## Cómo explicarlo
 

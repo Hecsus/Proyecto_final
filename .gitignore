@@ -40,3 +40,7 @@ __pycache__/
 **/private/
 *.p12
 *.pfx
+
+# Copias de base de datos con posible material privado
+*.sql
+*.sql.gz
