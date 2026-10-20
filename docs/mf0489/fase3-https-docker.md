@@ -1,18 +1,18 @@
 # Fase 3 — Preparación de HTTPS con Nginx y Docker
 
-**Estado: pendiente de ejecutar.** El Compose principal sigue siendo el de PF88. `nginx/default.conf` es una configuración preparada, todavía sin montar ni validar en la VM. No se han cambiado las URL de WordPress ni las redes del servidor.
+**Estado: desplegada y comprobada desde Kali.** Nginx 1.30.6 publica 80/443; WordPress y MariaDB conservan sus volúmenes. El Compose principal está actualizado y las URL de WordPress son https://videoclub.rewind.test. Se verificó nginx -t y el acceso HTTPS con nuestra CA.
 
 ## Antes de modificar
 
 Comprobar el arranque y la IP de la copia PF89. Desde el directorio del despliegue real en Ubuntu:
 
 ```bash
-docker compose ps
-docker compose ls
+sudo docker compose ps
+sudo docker compose ls
 ss -tulnp
 ```
 
-Probar la web en su puerto actual (8080 según la configuración conservada), sustituyendo la IP por la comprobada. Guardar configuración, copia de seguridad de MariaDB y datos persistentes, o una instantánea consistente con recuperación documentada. No utilizar `docker compose down -v`: elimina volúmenes.
+Probar la web en su puerto actual (8080 según la configuración conservada), sustituyendo la IP por la comprobada. Guardar configuración, copia de seguridad de MariaDB y datos persistentes, o una instantánea consistente con recuperación documentada. No utilizar `sudo docker compose down -v`: elimina volúmenes.
 
 Verificar los certificados de fase 2 ya instalados y sus permisos. La aplicación es la imagen WordPress con Apache: recibe HTTP en el puerto 80 interno. No se necesita PHP-FPM ni rehacer WordPress o MariaDB.
 
@@ -53,19 +53,19 @@ Al ejecutar esta fase, añadir al Compose existente un servicio como este y reti
 
 Es un fragmento para integrar bajo `services`, no un Compose completo. `ports` publica puertos en Ubuntu; `volumes` monta configuración y certificados dentro del contenedor; `:ro` significa solo lectura. Nginx recibe la clave de servidor para TLS, nunca la clave de la CA. Antes del despliegue registrar la versión real de Nginx utilizada.
 
-La [configuración preparada](../../nginx/default.conf) dirige HTTP a HTTPS manteniendo el host y la ruta, permite TLS 1.2/1.3 y reenvía la petición a `wordpress:80`. Transmite Host, IP y protocolo original. El formato de log incluye hora con zona, IP y puerto de origen, petición, estado, versión TLS y cipher suite para la fase 4.
+La [configuración desplegada](../../nginx/default.conf) dirige HTTP a HTTPS manteniendo el host y la ruta, permite TLS 1.2/1.3 y reenvía la petición a `wordpress:80`. Transmite Host, IP y protocolo original. El formato de log incluye hora con zona, IP y puerto de origen, petición, estado, versión TLS y cipher suite para la fase 4.
 
 Validar y aplicar desde el directorio habitual de Ubuntu, conservando el nombre de proyecto y los volúmenes:
 
 ```bash
-docker compose config --quiet
-docker compose up -d
-docker compose ps
-docker compose exec reverse-proxy nginx -t
-docker compose logs --tail=50 reverse-proxy
+sudo docker compose config --quiet
+sudo docker compose up -d
+sudo docker compose ps
+sudo docker compose exec reverse-proxy nginx -t
+sudo docker compose logs --tail=50 reverse-proxy
 ```
 
-Si hay errores, revisar primero los registros y corregirlos antes de continuar. Evitar imprimir `docker compose config` sin `--quiet`, porque puede mostrar variables sensibles sustituidas.
+Si hay errores, revisar primero los registros y corregirlos antes de continuar. Evitar imprimir `sudo docker compose config` sin `--quiet`, porque puede mostrar variables sensibles sustituidas.
 
 ## WordPress y persistencia
 
@@ -91,13 +91,19 @@ openssl s_client -connect "${IP_SERVIDOR}:443" -servername "$DOMINIO" \
 
 | Prueba | Resultado real | Evidencia |
 |---|---|---|
-| Sintaxis Compose y Nginx | Pendiente | Pendiente |
-| Publicaciones y redes correctas | Pendiente | Pendiente |
-| HTTP redirige a HTTPS conservando ruta | Pendiente | Pendiente |
-| HTTPS confiable con nombre correcto | Pendiente | Pendiente |
-| Portada, enlaces y login de WordPress | Pendiente | Pendiente |
-| Acceso al catálogo y datos anteriores conservados | Pendiente | Pendiente |
+| Sintaxis Compose y Nginx | Correctas | Configuración validada y nginx -t satisfactorio |
+| Publicaciones y redes correctas | Nginx 80/443; WordPress y DB internos | docker compose ps e inspección de montajes/volúmenes |
+| HTTP redirige a HTTPS conservando ruta | 301; mantiene /prueba-ruta?origen=pf89 | Prueba desde Kali |
+| HTTPS confiable con nombre correcto | Verification OK; portada HTTP 200 | curl con CA y OpenSSL desde Kali |
+| Portada, enlaces y login de WordPress | Portada y login 200; enlaces conservados a nombre HTTPS | Pruebas cliente y contenido consultado |
+| Acceso al catálogo y datos anteriores conservados | Página Videoclub REWIND 1999 y datos persistentes accesibles | Página WordPress y consulta REST con ?rest_route= |
 
 Guardar evidencias en `evidencias/fase3/`. Documentar IP, cliente, resolución del nombre, configuración activa, incidencias reales y recuperación. No afirmar resultados hasta hacer las pruebas.
 
 Consulta de directivas: [proxy de Nginx](https://nginx.org/en/docs/http/ngx_http_proxy_module.html), [TLS de Nginx](https://nginx.org/en/docs/http/ngx_http_ssl_module.html) y [configuración oficial de WordPress para Docker](https://github.com/docker-library/wordpress/blob/master/wp-config-docker.php).
+
+## Resultados e incidencias
+
+[Pruebas de fase 3](evidencias/fase3/README.md). El despliegue real está en /home/rewind/Proyecto_final. Se respaldaron Compose, .env, SQL y archivos WordPress en /root/pf89-antes-https y se verificaron sus SHA256. La restauración controlada se documenta en fase 5.
+
+WordPress tenía home y siteurl apuntando al HTTP de la IP y puerto anteriores. Se actualizaron mediante su API PHP después del respaldo. No se cambió el código de la aplicación. La ruta REST con enlaces amigables /wp-json/wp/v2/posts devolvió 404; la ruta equivalente mediante ?rest_route=/wp/v2/posts respondió 200 y devolvió los datos existentes, sin cambiar los enlaces permanentes del sitio. El uso de PHP en la consola se limitó a consultar y actualizar opciones de WordPress; no se instaló otra aplicación.

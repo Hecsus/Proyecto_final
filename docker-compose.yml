@@ -1,4 +1,25 @@
 services:
+  reverse-proxy:
+    image: nginx:stable-alpine
+    container_name: rewind-proxy
+    restart: unless-stopped
+    depends_on:
+      - wordpress
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/ssl/certs/servidor.crt:/etc/nginx/certs/servidor.crt:ro
+      - /etc/ssl/private/servidor.key:/etc/nginx/certs/servidor.key:ro
+    networks:
+      - net_frontend
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
   db:
     image: mariadb:11.4
     container_name: rewind-db
@@ -29,8 +50,6 @@ services:
         max-file: "3"
     depends_on:
       - db
-    ports:
-      - "8080:80"
     environment:
       WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_USER: ${MARIADB_USER}

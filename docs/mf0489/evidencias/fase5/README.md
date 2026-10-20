@@ -1,3 +1,7 @@
-# Evidencias de fase 5
+# Evidencias reales de fase 5
 
-Pendientes de ejecución. Guardar aquí únicamente resultados reales de las pruebas descritas en la guía de esta fase, revisados para no publicar secretos. Identificar prueba, equipo, salida y breve interpretación.
+Salidas conservadas de las comprobaciones en el laboratorio. Los errores esperados y las incidencias se interpretan en la guía de la fase. No se incluyen claves privadas.
+
+- [PF89-F5-recuperacion-continuidad](PF89-F5-recuperacion-continuidad.txt)
+
+- [Arranque limpio de REWIND](PF89-F5-arranque-limpio.txt)

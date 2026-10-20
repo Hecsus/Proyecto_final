@@ -1,0 +1,31 @@
+19/10/2026 -- 10:48:30 - <Info> - Running suricata under test mode
+19/10/2026 -- 10:48:30 - <Notice> - This is Suricata version 6.0.4 RELEASE running in SYSTEM mode
+19/10/2026 -- 10:48:31 - <Notice> - Configuration provided was successfully loaded. Exiting.
+active
+tcpdump: listening on ens192, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+75 packets captured
+75 packets received by filter
+0 packets dropped by kernel
+HTTP EN CAPTURA
+10:47:50.988676 IP 192.168.133.129.34824 > 192.168.133.133.80: Flags [P.], seq 1:104, ack 1, win 126, options [nop,nop,TS val 943218068 ecr 2970346022], length 103: HTTP: GET /mf0489-prueba-http HTTP/1.1
+88]....&GET /mf0489-prueba-http HTTP/1.1
+Host: videoclub.rewind.test
+10:47:50.989118 IP 192.168.133.133.80 > 192.168.133.129.34824: Flags [P.], seq 1:393, ack 104, win 509, options [nop,nop,TS val 2970346024 ecr 943218068], length 392: HTTP: HTTP/1.1 301 Moved Permanently
+...(88].HTTP/1.1 301 Moved Permanently
+Location: https://videoclub.rewind.test/mf0489-prueba-http
+HTTPS EN CAPTURA
+10:47:51.004630 IP 192.168.133.129.39224 > 192.168.133.133.443: Flags [S], seq 2602258714, win 64240, options [mss 1460,sackOK,TS val 943218084 ecr 0,nop,wscale 9], length 0
+10:47:51.004834 IP 192.168.133.133.443 > 192.168.133.129.39224: Flags [S.], seq 1621713089, ack 2602258715, win 65160, options [mss 1460,sackOK,TS val 2970346040 ecr 943218084,nop,wscale 7], length 0
+10:47:51.005181 IP 192.168.133.129.39224 > 192.168.133.133.443: Flags [.], ack 1, win 126, options [nop,nop,TS val 943218085 ecr 2970346040], length 0
+10:47:51.006838 IP 192.168.133.129.39224 > 192.168.133.133.443: Flags [.], seq 1:1449, ack 1, win 126, options [nop,nop,TS val 943218086 ecr 2970346040], length 1448
+10:47:51.006838 IP 192.168.133.129.39224 > 192.168.133.133.443: Flags [P.], seq 1449:1708, ack 1, win 126, options [nop,nop,TS val 943218086 ecr 2970346040], length 259
+10:47:51.006930 IP 192.168.133.133.443 > 192.168.133.129.39224: Flags [.], ack 1449, win 501, options [nop,nop,TS val 2970346042 ecr 943218086], length 0
+La ruta HTTPS no aparece en texto claro en esta captura
+rewind-proxy  | 192.168.133.129 - - [19/Oct/2026:08:47:50 +0000] "GET /mf0489-prueba-http HTTP/1.1" 301 169 "-" "curl/8.18.0" "-"
+rewind-proxy  | 2026-10-19T08:47:51+00:00 client=192.168.133.129:39224 request="GET /mf0489-prueba-https HTTP/1.1" status=404 tls=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384
+rewind-proxy  | 2026-10-19T08:47:51+00:00 client=192.168.133.129:39238 request="GET /mf0489-correlacion-01 HTTP/1.1" status=404 tls=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384
+{"timestamp": "2026-10-19T10:46:44.480597+0200", "event_type": "tls", "src_ip": "192.168.133.129", "src_port": 56394, "dest_ip": "192.168.133.133", "dest_port": 443, "tls": {"subject": "CN=videoclub.rewind.test", "issuerdn": "C=ES, O=REWIND 1999, CN=REWIND 1999 CA de laboratorio", "serial": "01:9F:CC:80:00:0F:DB:BA:C1:F3:A4:4C:CB:DB:B3:A2:47:34:E5:CD", "fingerprint": "e0:71:b5:82:e2:94:a0:7c:29:ca:cb:37:53:64:24:84:51:b9:8c:8a", "sni": "videoclub.rewind.test", "version": "TLS 1.2", "notbefore": "2026-10-19T08:43:04", "notafter": "2027-10-19T08:43:04", "ja3": {}, "ja3s": {}}}
+{"timestamp": "2026-10-19T10:46:44.527800+0200", "event_type": "tls", "src_ip": "192.168.133.129", "src_port": 56422, "dest_ip": "192.168.133.133", "dest_port": 443, "tls": {"sni": "videoclub.rewind.test", "version": "TLS 1.1", "ja3": {}, "ja3s": {}}}
+{"timestamp": "2026-10-19T10:47:51.004630+0200", "event_type": "alert", "src_ip": "192.168.133.129", "src_port": 39224, "dest_ip": "192.168.133.133", "dest_port": 443, "alert": {"action": "allowed", "gid": 1, "signature_id": 1000002, "rev": 1, "signature": "MF0489 - Conexion HTTPS observada", "category": "", "severity": 3}}
+{"timestamp": "2026-10-19T10:47:51.030319+0200", "event_type": "alert", "src_ip": "192.168.133.129", "src_port": 39238, "dest_ip": "192.168.133.133", "dest_port": 443, "alert": {"action": "allowed", "gid": 1, "signature_id": 1000002, "rev": 1, "signature": "MF0489 - Conexion HTTPS observada", "category": "", "severity": 3}}
+{"timestamp": "2026-10-19T10:47:51.056314+0200", "event_type": "alert", "src_ip": "192.168.133.129", "src_port": 39252, "dest_ip": "192.168.133.133", "dest_port": 443, "alert": {"action": "allowed", "gid": 1, "signature_id": 1000002, "rev": 1, "signature": "MF0489 - Conexion HTTPS observada", "category": "", "severity": 3}}

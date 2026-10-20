@@ -2,7 +2,7 @@
 
 Proyecto REWIND 1999 · Daniel León Martínez · Individual.
 
-**Estado: procedimiento preparado, pendiente de ejecutar.** No se han generado claves ni certificados. Los comandos siguientes son los pasos previstos, no evidencias de resultados obtenidos. Primero hay que comprobar el arranque de la copia PF89 y disponer de un entorno Linux independiente para la CA.
+**Estado: ejecutada y verificada en el laboratorio.** CA en Kali (192.168.133.129) y servidor REWIND en Ubuntu (192.168.133.133). Las instrucciones permiten repetir el procedimiento con claves nuevas; no volver a generar ni sobrescribir las claves existentes. Las salidas reales están enlazadas al final.
 
 ## 1. Qué vamos a construir
 
@@ -179,15 +179,15 @@ Estos comandos extraen únicamente la parte pública. Un hash coincidente confir
 
 | Comprobación | Resultado real | Interpretación |
 |---|---|---|
-| La CA raíz se verifica con su propio certificado | Pendiente de ejecutar | Debe aceptar la raíz usada expresamente como confianza |
-| Verificación sin confiar en la CA | Pendiente de ejecutar | Debe fallar si no se ha instalado previamente su confianza |
-| Certificado verificado con -CAfile | Pendiente de ejecutar | Debe validar cadena, propósito y nombre con nuestra CA |
-| SAN coincide con el DNS elegido | Pendiente de ejecutar | Debe incluir DNS:videoclub.rewind.test |
-| Verificación con DNS incorrecto | Pendiente de ejecutar | Debe rechazar servidor-equivocado.test |
-| Certificado vigente | Pendiente de ejecutar | Comprobar inicio, caducidad y verificación completa |
-| Clave privada y certificado corresponden | Pendiente de ejecutar | Ambos hashes públicos deben coincidir |
+| La CA raíz se verifica con su propio certificado | ca.crt: OK | Raíz válida respecto a la confianza indicada expresamente |
+| Verificación sin confiar en la CA | Error 20: unable to get local issuer certificate | La CA no está en la confianza predeterminada del servidor |
+| Certificado verificado con -CAfile | /etc/ssl/certs/servidor.crt: OK | Cadena, finalidad sslserver y nombre correcto verificados |
+| SAN coincide con el DNS elegido | DNS:videoclub.rewind.test | Identidad esperada presente |
+| Verificación con DNS incorrecto | Error 62: hostname mismatch | Rechazo correcto de servidor-equivocado.test |
+| Certificado vigente | 19/10/2026 08:43:04 GMT → 19/10/2027 08:43:04 GMT; checkend correcto | Dentro de vigencia durante la comprobación |
+| Clave privada y certificado corresponden | Ambos SHA256: af41f31428245ade8cda156dbe5695c2119ba1a512fb095982ff35c305a5df60 | La clave pública coincide |
 
-No sustituir “Pendiente” por “Correcto” hasta adjuntar la salida real correspondiente. Las evidencias irán en [evidencias/fase2](evidencias/fase2/README.md). Registrar los problemas reales siguiendo: problema, comprobación, solución y verificación. Todavía no existen incidencias de ejecución de esta fase porque no se ha ejecutado.
+Las [evidencias reales de fase 2](evidencias/fase2/README.md) contienen la generación, emisión y comprobaciones. Los fallos de confianza y nombre son pruebas negativas previstas, no averías. La clave instalada tiene propietario root:root y permiso 600; los certificados instalados, 644. Se retiró la copia temporal de la clave tras comparar las claves públicas.
 
 ## Conservar la CSR y retirar la copia temporal de la clave
 
@@ -197,7 +197,7 @@ Solo después de comprobar la clave instalada, sus permisos y la coincidencia co
 rm ~/mf0489/servidor.key
 ```
 
-Conservar `servidor.csr` como evidencia. Nginx usará los archivos de `/etc/ssl/`. Este paso es una instrucción pendiente, no una eliminación ya realizada.
+Conservar `servidor.csr` como evidencia. Nginx usará los archivos de `/etc/ssl/`. En esta ejecución la copia temporal se retiró después de las verificaciones.
 
 ## Cómo explicarlo
 
@@ -206,3 +206,7 @@ Primero creo una CA fuera del servidor. Después el servidor genera su clave y u
 Los certificados públicos, la CSR y las extensiones pueden documentarse en el repositorio cuando existan y se hayan revisado. Las claves privadas, sus contraseñas, archivos .env y paquetes de claves permanecen fuera de GitHub.
 
 Consulta de opciones: [generación de claves](https://docs.openssl.org/3.0/man1/openssl-genpkey/), [solicitudes y certificados raíz](https://docs.openssl.org/3.0/man1/openssl-req/) y [verificación](https://docs.openssl.org/3.0/man1/openssl-verification-options/).
+
+## Ejecución y transferencia de archivos
+
+Se utilizó VMware Tools para ejecutar las comprobaciones en cada VM y copiar únicamente CSR y certificados públicos, con Windows como intermediario. Los archivos privados permanecieron en su entorno. La guía muestra también SCP como alternativa manual de transferencia. La contraseña de la CA se proporcionó mediante un archivo temporal restringido, retirado tras la emisión; para repetir manualmente, los comandos de la guía permiten introducirla de forma interactiva.

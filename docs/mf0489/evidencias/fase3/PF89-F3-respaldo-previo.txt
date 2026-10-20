@@ -1,0 +1,7 @@
+docker-compose.yml: OK
+.env: OK
+mariadb.sql: OK
+wordpress.tar.gz: OK
+home=http://192.168.133.133:8080
+siteurl=http://192.168.133.133:8080
+Configuracion y datos respaldados antes de HTTPS

@@ -1,3 +1,6 @@
-# Evidencias de fase 3
+# Evidencias reales de fase 3
 
-Pendientes de ejecución. Guardar aquí únicamente resultados reales de las pruebas descritas en la guía de esta fase, revisados para no publicar secretos. Identificar prueba, equipo, salida y breve interpretación.
+Salidas conservadas de las comprobaciones en el laboratorio. Los errores esperados y las incidencias se interpretan en la guía de la fase. No se incluyen claves privadas.
+
+- [PF89-F3-respaldo-previo](PF89-F3-respaldo-previo.txt)
+- [PF89-F3-F4-cliente-https-tls](PF89-F3-F4-cliente-https-tls.txt)

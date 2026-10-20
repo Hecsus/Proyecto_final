@@ -1,0 +1,40 @@
+root:root 600 /etc/ssl/private/servidor.key
+root:root 644 /etc/ssl/certs/servidor.crt
+root:root 644 /etc/ssl/mf0489/ca.crt
+
+PRUEBA SIN CA
+CN = videoclub.rewind.test
+error 20 at 0 depth lookup: unable to get local issuer certificate
+error /etc/ssl/certs/servidor.crt: verification failed
+Fallo de confianza esperado
+
+PRUEBA CON CA Y NOMBRE CORRECTO
+/etc/ssl/certs/servidor.crt: OK
+
+PRUEBA CON NOMBRE INCORRECTO
+CN = videoclub.rewind.test
+error 62 at 0 depth lookup: hostname mismatch
+error /etc/ssl/certs/servidor.crt: verification failed
+Fallo de nombre esperado
+
+FECHAS Y SAN
+subject=CN = videoclub.rewind.test
+issuer=C = ES, O = REWIND 1999, CN = REWIND 1999 CA de laboratorio
+notBefore=Oct 19 08:43:04 2026 GMT
+notAfter=Oct 19 08:43:04 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:videoclub.rewind.test
+Certificate will not expire
+
+CORRESPONDENCIA DE CLAVES PUBLICAS
+SHA2-256(stdin)= af41f31428245ade8cda156dbe5695c2119ba1a512fb095982ff35c305a5df60
+SHA2-256(stdin)= af41f31428245ade8cda156dbe5695c2119ba1a512fb095982ff35c305a5df60
+Claves publicas coincidentes
+99f163fa7fb6ff641bbb35ff2ff1f4b1110ac8e85d753fe8e04008570e657986  /home/rewind/mf0489/servidor.csr
+8d84bf2065ef21bd2a60248ec6b1b2c8e5997e0afd38ba6df51987cfa578d6a0  /etc/ssl/certs/servidor.crt
+1c3798dc28d942ef12c73bdc3af2e5fa02284fca74e806f0209f971d2fb07182  /etc/ssl/mf0489/ca.crt
+Copia temporal de clave retirada tras verificar
+active
+active
+active
+WordPress HTTP 200

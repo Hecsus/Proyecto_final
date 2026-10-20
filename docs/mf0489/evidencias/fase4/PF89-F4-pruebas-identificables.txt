@@ -1,0 +1,7 @@
+2026-10-19T10:47:50+02:00
+HTTP prueba 301
+HTTPS prueba 404
+HTTPS correlacion 404
+API WordPress 200
+Entradas consultadas desde cliente: 1
+Primera entrada: ¡Hola, mundo!

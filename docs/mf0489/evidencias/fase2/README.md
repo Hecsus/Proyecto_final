@@ -1,5 +1,8 @@
-# Evidencias de la fase 2
+# Evidencias reales de fase 2
 
-Pendientes de ejecución. Guardar capturas de versiones de OpenSSL, permisos 600 de claves sin mostrar su contenido, certificado raíz, CSR, firma, verificación sin confiar en la CA, verificación correcta con -CAfile, fallo de nombre incorrecto, fechas reales y huellas de claves públicas.
+Salidas conservadas de las comprobaciones en el laboratorio. Los errores esperados y las incidencias se interpretan en la guía de la fase. No se incluyen claves privadas.
 
-Las capturas de PF88 no prueban que la PKI de PF89 esté creada.
+- [PF89-F2-creacion-ca](PF89-F2-creacion-ca.txt)
+- [PF89-F2-clave-csr](PF89-F2-clave-csr.txt)
+- [PF89-F2-emision](PF89-F2-emision.txt)
+- [PF89-F2-instalacion-verificacion](PF89-F2-instalacion-verificacion.txt)

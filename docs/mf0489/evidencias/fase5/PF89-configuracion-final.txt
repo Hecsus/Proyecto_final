@@ -1,0 +1,4 @@
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+0cda59bf0e7b12fec5fe8d5aa3e4c0c90d3ec2484fa512e71f9b61c9235b433b  docker-compose.yml
+4c88eb00c340e6bb4a0415d9ef8240f2de00e61bc39d816a4ff1bf64ce77faad  nginx/default.conf

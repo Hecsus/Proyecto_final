@@ -1,0 +1,20 @@
+rewind-pf88
+2026-10-19 10:54:21
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens192           UP             192.168.133.133/24 metric 100 fe80::20c:29ff:fe48:98ee/64 
+active
+active
+active
+NAME               IMAGE                           COMMAND                  SERVICE         CREATED         STATUS         PORTS
+rewind-db          mariadb:11.4                    "docker-entrypoint.s…"   db              4 weeks ago     Up 3 minutes   3306/tcp
+rewind-proxy       nginx:stable-alpine             "/docker-entrypoint.…"   reverse-proxy   8 minutes ago   Up 3 minutes   0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
+rewind-wordpress   wordpress:7.0.2-php8.3-apache   "docker-entrypoint.s…"   wordpress       9 minutes ago   Up 3 minutes   80/tcp
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+HTTPS despues de reiniciar VM 200
+root:root 600 /etc/ssl/private/servidor.key
+root:root 644 /etc/ssl/certs/servidor.crt
+root:root 644 /etc/ssl/mf0489/ca.crt
+alert tcp any any -> $HOME_NET 443 (msg:"MF0489 - Conexion HTTPS observada"; flags:S; flow:to_server; sid:1000002; rev:2;)
+0cda59bf0e7b12fec5fe8d5aa3e4c0c90d3ec2484fa512e71f9b61c9235b433b  docker-compose.yml
+ae77bf815626f8a79bfb54386bc62cc2322db09fee488154c3be7e8f9bb2d301  nginx/default.conf

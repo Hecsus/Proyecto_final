@@ -1,0 +1,69 @@
+2026-10-19T10:48:49+02:00
+* Added videoclub.rewind.test:443:192.168.133.133 to DNS cache
+* Hostname videoclub.rewind.test was found in DNS cache
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0*   Trying 192.168.133.133:443...
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [1702 bytes data]
+* SSL Trust Anchors:
+*   CAfile: /home/kali/ca_root-pki/ca/ca.crt
+*   CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [1210 bytes data]
+* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+{ [1 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [25 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [1315 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [392 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / RSASSA-PSS
+* ALPN: server accepted http/1.1
+* Server certificate:
+*   subject: CN=videoclub.rewind.test
+*   start date: Oct 19 08:43:04 2026 GMT
+*   expire date: Oct 19 08:43:04 2027 GMT
+*   issuer: C=ES; O=REWIND 1999; CN=REWIND 1999 CA de laboratorio
+*   Certificate level 0: Public key type RSA (3072/128 Bits/secBits), signed using sha256WithRSAEncryption
+*   Certificate level 1: Public key type RSA (4096/152 Bits/secBits), signed using sha256WithRSAEncryption
+*   subjectAltName: "videoclub.rewind.test" matches cert's "videoclub.rewind.test"
+* SSL certificate verified via OpenSSL.
+* Established connection to videoclub.rewind.test (192.168.133.133 port 443) from 192.168.133.129 port 51926 
+* using HTTP/1.x
+} [5 bytes data]
+> GET /mf0489-correlacion-02 HTTP/1.1
+> Host: videoclub.rewind.test
+> User-Agent: curl/8.18.0
+> Accept: */*
+> 
+* Request completely sent off
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [281 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [281 bytes data]
+< HTTP/1.1 404 Not Found
+< Server: nginx/1.30.6
+< Date: Mon, 19 Oct 2026 08:48:49 GMT
+< Content-Type: text/html; charset=iso-8859-1
+< Content-Length: 323
+< Connection: keep-alive
+< 
+{ [323 bytes data]
+
+100    323 100    323   0      0  18669      0                              0
+100    323 100    323   0      0  18590      0                              0
+100    323 100    323   0      0  18515      0                              0
+* Connection #0 to host videoclub.rewind.test:443 left intact

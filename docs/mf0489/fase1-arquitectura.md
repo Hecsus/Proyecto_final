@@ -2,7 +2,7 @@
 
 Proyecto: REWIND 1999. Alumno: Daniel León Martínez. Modalidad: individual.
 
-Esta fase describe cómo evolucionará la infraestructura de PF88. El diagrama representa el diseño previsto; Nginx y HTTPS todavía no están desplegados. Los servicios existentes no se modifican en esta actividad.
+Esta fase amplía el esquema de PF88 con la arquitectura HTTPS. El diseño se elaboró antes de cambiar servicios y posteriormente se implantó y comprobó en las fases 2 y 3. No se reconstruyó la aplicación original.
 
 ![Arquitectura prevista de REWIND 1999 con CA externa y HTTPS](arquitectura-pf89.svg)
 
@@ -10,9 +10,9 @@ Esta fase describe cómo evolucionará la infraestructura de PF88. El diagrama r
 
 El cliente accederá a `https://videoclub.rewind.test` por el puerto 443. Nginx recibirá la conexión TLS y utilizará el certificado del servidor y su clave privada. Después enviará la petición por HTTP al Apache de WordPress, dentro de Docker. WordPress seguirá consultando MariaDB por la red backend.
 
-La CA emitirá el certificado desde un entorno de administración Linux independiente. Ese entorno estará fuera de la VM del proyecto y de la máquina que se exportará en el futuro. La CA no participa en cada visita a la web: firma el certificado previamente. Nginx utiliza ese certificado, pero no actúa como autoridad certificadora.
+La CA emite el certificado desde Kali, como entorno de administración Linux independiente. Ese entorno estará fuera de la VM del proyecto y de la máquina que se exportará en el futuro. La CA no participa en cada visita a la web: firma el certificado previamente. Nginx utiliza ese certificado, pero no actúa como autoridad certificadora.
 
-La clave de la CA, `ca.key`, permanecerá exclusivamente en el entorno de administración. El servidor conservará su propia clave, `servidor.key`. Solo se intercambiarán la solicitud CSR y los certificados públicos. El equipo concreto que administrará la CA se confirmará antes de generar las claves.
+La clave de la CA, `ca.key`, permanecerá exclusivamente en el entorno de administración. El servidor conservará su propia clave, `servidor.key`. Solo se intercambiarán la solicitud CSR y los certificados públicos. El equipo elegido es Kali, separado del servidor REWIND.
 
 ## Componentes y comunicaciones previstas
 
@@ -29,7 +29,7 @@ La clave de la CA, `ca.key`, permanecerá exclusivamente en el entorno de admini
 | `rewind_frontend` | Nginx y WordPress |
 | `rewind_backend` | WordPress y MariaDB |
 
-En PF88 WordPress publica directamente el puerto 8080. Cuando se despliegue el proxy, se revisará esa publicación para que el acceso normal pase por Nginx. Esta fase no cambia todavía puertos, redes ni Compose. MariaDB seguirá sin publicar su puerto en Ubuntu.
+En PF88 WordPress publica directamente el puerto 8080. En la fase 3 se retiró esa publicación para que el acceso normal pase por Nginx. Esta fase no cambia todavía puertos, redes ni Compose. MariaDB seguirá sin publicar su puerto en Ubuntu.
 
 ## Certificados y claves
 
@@ -43,7 +43,7 @@ En PF88 WordPress publica directamente el puerto 8080. Cuando se despliegue el p
 
 ## Qué podrá observar Suricata
 
-Suricata se mantiene en Ubuntu y observa la interfaz de entrada de la VM. El nombre `ens192` corresponde a PF88 y se comprobará al arrancar la copia PF89. Podrá observar las conexiones entrantes y la información TLS que esté visible, pero no el contenido HTTP cifrado entre el navegador y Nginx. No se presupone que esa interfaz vea todo el tráfico interno de las redes Docker.
+Suricata se mantiene en Ubuntu y observa la interfaz de entrada de la VM. Se comprobó que la copia PF89 utiliza `ens192`. Podrá observar las conexiones entrantes y la información TLS que esté visible, pero no el contenido HTTP cifrado entre el navegador y Nginx. No se presupone que esa interfaz vea todo el tráfico interno de las redes Docker.
 
 Para conocer las rutas web solicitadas se revisarán los logs de Nginx y WordPress. Se comprobará también qué dirección de origen registra cada servicio detrás del proxy. La prueba de ping y su regla ICMP seguirán comprobándose por separado.
 

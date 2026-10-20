@@ -1,0 +1,41 @@
+CORRELACION FINAL
+rewind-proxy  | 2026-10-19T08:48:49+00:00 client=192.168.133.129:51926 request="GET /mf0489-correlacion-02 HTTP/1.1" status=404 tls=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384
+10/19/2026-10:48:49.356249  [**] [1:1000002:2] MF0489 - Conexion HTTPS observada [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.133.129:51926 -> 192.168.133.133:443
+{"timestamp": "2026-10-19T10:48:49.356249+0200", "src_ip": "192.168.133.129", "src_port": 51926, "dest_ip": "192.168.133.133", "dest_port": 443, "alert": {"action": "allowed", "gid": 1, "signature_id": 1000002, "rev": 2, "signature": "MF0489 - Conexion HTTPS observada", "category": "", "severity": 3}}
+VOLUMENES Y REDES
+/etc/nginx/certs/servidor.crt readonly= true
+/etc/nginx/certs/servidor.key readonly= true
+/etc/nginx/conf.d/default.conf readonly= true
+
+rewind_wordpress_data /var/www/html
+
+rewind_db_data /var/lib/mysql
+
+CONTENIDO WORDPRESS
+Página de ejemplo | https://videoclub.rewind.test/?page_id=2
+Videoclub REWIND 1999 | https://videoclub.rewind.test/
+RESTAURACION CONTROLADA EN BASE TEMPORAL
+table_schema	tablas
+pf89_verificacion_restore	12
+wordpress	12
+option_name	option_value
+home	http://192.168.133.133:8080
+siteurl	http://192.168.133.133:8080
+entradas_paginas_recuperadas
+5
+Copia SQL importada y consultada; base temporal retirada sin reemplazar la aplicacion
+ Container rewind-db Running 
+ Container rewind-wordpress Recreate 
+ Container rewind-wordpress Recreated 
+ Container rewind-proxy Recreate 
+ Container rewind-proxy Recreated 
+ Container rewind-wordpress Starting 
+ Container rewind-wordpress Started 
+ Container rewind-proxy Starting 
+ Container rewind-proxy Started 
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+HTTPS tras recrear 200
+active
+active
+active

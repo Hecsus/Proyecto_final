@@ -1,0 +1,23 @@
+/usr/bin/tcpdump
+1874:rule-files:
+1875-  - local.rules
+1876-
+1877-##
+1878-## Auxiliary configuration files.
+1879-##
+1880-
+1881-classification-file: /etc/suricata/classification.config
+1882-reference-config-file: /etc/suricata/reference.config
+/etc/suricata/rules/local.rules
+    log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
+    access_log  /var/log/nginx/access.log  main;
+log_format mf0489
+    server_name videoclub.rewind.test;
+    server_name videoclub.rewind.test;
+    ssl_certificate /etc/nginx/certs/servidor.crt;
+    ssl_certificate_key /etc/nginx/certs/servidor.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    access_log /var/log/nginx/access.log mf0489;
+        proxy_pass http://wordpress:80;
+Entradas publicadas=1
+¡Hola, mundo! | https://videoclub.rewind.test/?p=1

@@ -1,6 +1,6 @@
 # Guía de ejecución por orden
 
-**Estado: preparación.** Leer cada guía y ejecutar en el entorno que indica. Los comandos se adaptarán a IP y cuentas comprobadas; no usar como IP actual la de las capturas históricas de PF88.
+**Guía de reproducción del despliegue comprobado.** Leer cada guía y ejecutar en el entorno que indica. Los comandos se adaptarán a IP y cuentas comprobadas; no usar como IP actual la de las capturas históricas de PF88.
 
 | Paso | Dónde | Qué comprobar antes de seguir |
 |---|---|---|
@@ -17,6 +17,6 @@
 
 Antes de modificar redes, Compose o URL de WordPress, guardar configuración y un respaldo consistente de datos/volúmenes. Si falla el cambio, conservar el mensaje y los registros, volver a la configuración guardada y recuperar la base de datos si se modificaron sus URL. Comprobar entonces WordPress y sus datos. No eliminar volúmenes para corregir un fallo de configuración. El procedimiento concreto y su prueba se documentarán con el respaldo que realmente utilicemos.
 
-PF88 es un punto de partida conservado; todavía está pendiente demostrar la recuperación de la copia PF89. No presentar una copia de archivos como una recuperación ya probada.
+PF88 es un punto de partida conservado. En PF89 se ha comprobado una restauración SQL en una base temporal y la recreación de contenedores. No se ha realizado una restauración completa de la VM; no confundir estos alcances.
 
 Las guías de [PKI](fase2-pki.md), [HTTPS](fase3-https-docker.md), [auditoría](fase4-auditoria-tls-monitorizacion.md) y [entrega](fase5-entrega-final.md) contienen los detalles de cada bloque. Las claves nuevas se generan en su entorno correspondiente y nunca se descargan desde GitHub.

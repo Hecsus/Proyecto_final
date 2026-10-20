@@ -1,0 +1,46 @@
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             192.168.133.129/24 fe80::c9da:7d09:3d86:81d8/64 
+docker0          DOWN           172.17.0.1/16 
+br-3eed623ea55b  DOWN           172.28.0.1/16 
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.30.6
+Date: Mon, 19 Oct 2026 08:46:43 GMT
+Content-Type: text/html
+Content-Length: 169
+Connection: keep-alive
+Location: https://videoclub.rewind.test/prueba-ruta?origen=pf89
+
+/ HTTP 200
+/wp-login.php HTTP 200
+/wp-json/wp/v2/posts HTTP 404
+<title>REWIND 1999 &#8211; Catálogo ficticio de películas en VHS
+PRUEBA -tls1_2
+Connecting to 192.168.133.133
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.2
+Ciphersuite: ECDHE-RSA-AES256-GCM-SHA384
+Peer certificate: CN=videoclub.rewind.test
+Hash used: SHA256
+Signature type: rsa_pss_rsae_sha256
+Verification: OK
+Verified peername: videoclub.rewind.test
+Supported Elliptic Curve Point Formats: uncompressed:ansiX962_compressed_prime:ansiX962_compressed_char2
+Peer Temp Key: X25519, 253 bits
+DONE
+PRUEBA -tls1_3
+Connecting to 192.168.133.133
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=videoclub.rewind.test
+Hash used: SHA256
+Signature type: rsa_pss_rsae_sha256
+Verification: OK
+Verified peername: videoclub.rewind.test
+Negotiated TLS1.3 group: X25519MLKEM768
+DONE
+PRUEBA NEGATIVA TLS1.1
+Connecting to 192.168.133.133
+4077E805247F0000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../ssl/record/rec_layer_s3.c:918:SSL alert number 70
+TLS1.1 no se ha completado; contrastar con configuracion activa

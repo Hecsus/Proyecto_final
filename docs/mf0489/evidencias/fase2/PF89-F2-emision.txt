@@ -1,0 +1,22 @@
+Certificate request self-signature verify OK
+subject=CN=videoclub.rewind.test
+                X509v3 Subject Alternative Name: 
+                    DNS:videoclub.rewind.test
+subjectAltName=DNS:videoclub.rewind.test
+Certificate request self-signature ok
+subject=CN=videoclub.rewind.test
+subject=CN=videoclub.rewind.test
+issuer=C=ES, O=REWIND 1999, CN=REWIND 1999 CA de laboratorio
+notBefore=Oct 19 08:43:04 2026 GMT
+notAfter=Oct 19 08:43:04 2027 GMT
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+--
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Subject Alternative Name: 
+                DNS:videoclub.rewind.test
+emitidos/servidor.crt: OK
+99f163fa7fb6ff641bbb35ff2ff1f4b1110ac8e85d753fe8e04008570e657986  solicitudes/servidor.csr
+8d84bf2065ef21bd2a60248ec6b1b2c8e5997e0afd38ba6df51987cfa578d6a0  emitidos/servidor.crt
+1c3798dc28d942ef12c73bdc3af2e5fa02284fca74e806f0209f971d2fb07182  ca.crt

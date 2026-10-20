@@ -13,7 +13,7 @@
 | Nombre DNS | videoclub.rewind.test | Se mantiene: el enunciado aclara .test y la coherencia con SAN |
 | Fases posteriores | No revisadas por no estar publicadas entonces | Fases 3–5 y rúbrica ya leídas; preparación incorporada |
 
-La guía PKI y las nuevas tablas están pendientes de ejecución. Las rutas y permisos corregidos son cambios en documentación; todavía no se han creado claves en las máquinas.
+Los ajustes se aplicaron antes de la ejecución. Las fases técnicas ya se han comprobado y sus resultados aparecen en las guías y evidencias. La documentación de PF89 se publica en la rama pf89-preparacion, manteniendo PF88 como referencia.
 
 ## Rúbrica vigente
 
