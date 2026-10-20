@@ -1,4 +1,4 @@
-# Fase 4 — Preparación de auditoría TLS y monitorización
+# Fase 4 — Auditoría TLS y monitorización
 
 **Estado: pruebas realizadas desde Kali contra REWIND.** La guía conserva los pasos de reproducción y las tablas recogen los resultados reales. Solo se probará la VM del laboratorio. Preferiblemente usar Kali como cliente separado, para que las peticiones atraviesen la interfaz que monitoriza Suricata.
 

@@ -13,7 +13,7 @@
 | Nombre DNS | videoclub.rewind.test | Se mantiene: el enunciado aclara .test y la coherencia con SAN |
 | Fases posteriores | No revisadas por no estar publicadas entonces | Fases 3–5 y rúbrica ya leídas; preparación incorporada |
 
-Los ajustes se aplicaron antes de la ejecución. Las fases técnicas ya se han comprobado y sus resultados aparecen en las guías y evidencias. La documentación de PF89 se publica en la rama pf89-preparacion, manteniendo PF88 como referencia.
+Los ajustes se aplicaron antes de la ejecución. Las fases técnicas ya se han comprobado y sus resultados aparecen en las guías y evidencias. La documentación de PF89 se publica en la rama main, manteniendo PF88 como referencia.
 
 ## Rúbrica vigente
 

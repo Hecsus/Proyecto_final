@@ -176,7 +176,7 @@ Se recrearon WordPress y Nginx con el Compose y los volúmenes conservados; HTTP
 | Recreación con volúmenes | Datos conservados y HTTPS200 |
 | Arranque limpio | Red y servicios activos; HTTPS200 |
 | Documentación y evidencias | Guías, tablas y salidas reales conservadas |
-| Publicación de estos cambios | Documentación, configuraciones y evidencias en la rama pf89-preparacion; secretos y VM excluidos |
+| Publicación de estos cambios | Documentación, configuraciones y evidencias en la rama main; secretos y VM excluidos |
 
 ## Evidencias y reproducción
 

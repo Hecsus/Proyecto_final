@@ -1,4 +1,4 @@
-# Fase 3 — Preparación de HTTPS con Nginx y Docker
+# Fase 3 — HTTPS con Nginx y Docker
 
 **Estado: desplegada y comprobada desde Kali.** Nginx 1.30.6 publica 80/443; WordPress y MariaDB conservan sus volúmenes. El Compose principal está actualizado y las URL de WordPress son https://videoclub.rewind.test. Se verificó nginx -t y el acceso HTTPS con nuestra CA.
 

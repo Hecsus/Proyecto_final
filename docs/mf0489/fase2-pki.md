@@ -1,4 +1,4 @@
-# Fase 2 — Preparación de la PKI con OpenSSL
+# Fase 2 — PKI con OpenSSL
 
 Proyecto REWIND 1999 · Daniel León Martínez · Individual.
 

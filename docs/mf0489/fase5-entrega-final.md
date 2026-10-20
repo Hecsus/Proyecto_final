@@ -1,6 +1,6 @@
-# Fase 5 — Preparación de entrega y reproducibilidad
+# Fase 5 — Entrega y reproducibilidad
 
-**Estado: comprobaciones técnicas realizadas y documentación disponible en la rama pf89-preparacion.** Se conservan los resultados reales de recuperación y continuidad.
+**Estado: comprobaciones técnicas realizadas y documentación disponible en la rama main.** Se conservan los resultados reales de recuperación y continuidad.
 
 ## Última comprobación
 
