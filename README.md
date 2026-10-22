@@ -23,6 +23,17 @@ TLS protege la comunicación entre el cliente y Nginx. Nginx envía las peticion
 | [Guía de ejecución](docs/mf0489/guia-despliegue.md) | Pasos en orden y dependencias |
 | [Informe Markdown](entrega/PF89_REWIND_1999.md) / [PDF](entrega/PF89_REWIND_1999.pdf) | Entrega técnica para revisión |
 
+## Evidencias de PF89
+
+Las salidas de las pruebas se conservan en archivos de texto, con un índice por fase.
+
+| Fase | Evidencias | Qué permiten comprobar |
+|---|---|---|
+| 2. PKI | [CA y certificados](docs/mf0489/evidencias/fase2/README.md) | Creación de la CA, CSR, firma y verificación |
+| 3. HTTPS | [Pruebas de HTTPS](docs/mf0489/evidencias/fase3/README.md) | Respaldo previo, conexión desde Kali y negociación TLS |
+| 4. Auditoría y monitorización | [TLS, Suricata y correlación](docs/mf0489/evidencias/fase4/README.md) | Visibilidad HTTP/HTTPS, regla propia y relación entre alertas y logs |
+| 5. Recuperación y continuidad | [Recuperación y arranque](docs/mf0489/evidencias/fase5/README.md) | Importación del respaldo SQL, persistencia y arranque limpio |
+
 ## Documentación conservada de PF88
 
 - [Servidor y Docker](docs/SERVIDOR_E_INFRAESTRUCTURA_DOCKER.md).
