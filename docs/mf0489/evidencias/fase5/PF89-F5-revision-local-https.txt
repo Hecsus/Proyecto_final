@@ -1,0 +1,19 @@
+Sintaxis del script de arranque revisado
+Sintaxis Bash: correcta
+Servicios del host
+active
+active
+active
+Validación Compose sin imprimir variables
+Estado de contenedores
+NAME               IMAGE                           COMMAND                  SERVICE         CREATED       STATUS          PORTS
+rewind-db          mariadb:11.4                    "docker-entrypoint.s…"   db              5 weeks ago   Up 38 seconds   3306/tcp
+rewind-proxy       nginx:stable-alpine             "/docker-entrypoint.…"   reverse-proxy   3 days ago    Up 38 seconds   0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
+rewind-wordpress   wordpress:7.0.2-php8.3-apache   "docker-entrypoint.s…"   wordpress       3 days ago    Up 37 seconds   80/tcp
+Validación Nginx
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+HTTPS local con CA y nombre verificados
+HTTP 200; verificación SSL 0
+Certificado vigente
+/etc/ssl/certs/servidor.crt: OK

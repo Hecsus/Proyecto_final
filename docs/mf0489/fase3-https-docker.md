@@ -12,13 +12,13 @@ sudo docker compose ls
 ss -tulnp
 ```
 
-Probar la web en su puerto actual (8080 según la configuración conservada), sustituyendo la IP por la comprobada. Guardar configuración, copia de seguridad de MariaDB y datos persistentes, o una instantánea consistente con recuperación documentada. No utilizar `sudo docker compose down -v`: elimina volúmenes.
+Si se reproduce la transición desde PF88, probar primero la web en su puerto 8080, sustituyendo la IP por la comprobada. En la VM PF89 ya desplegada se utiliza HTTPS en el 443; no se espera que 8080 siga accesible. Guardar configuración, copia de seguridad de MariaDB y datos persistentes, o una instantánea consistente con recuperación documentada. No utilizar `sudo docker compose down -v`: elimina volúmenes.
 
 Verificar los certificados de fase 2 ya instalados y sus permisos. La aplicación es la imagen WordPress con Apache: recibe HTTP en el puerto 80 interno. No se necesita PHP-FPM ni rehacer WordPress o MariaDB.
 
 ## Cambios previstos
 
-| Servicio | Antes, publicación al host | Después, publicación prevista | Red Docker |
+| Servicio | Antes, publicación al host | PF89 desplegado, publicación al host | Red Docker |
 |---|---|---|---|
 | Nginx `reverse-proxy` | No existe | 80 HTTP de redirección y 443 HTTPS | `net_frontend`, nombre real `rewind_frontend` |
 | `wordpress` | 8080 hacia su 80 | Ninguna; acceso interno desde Nginx | `net_frontend` y `net_backend` |
