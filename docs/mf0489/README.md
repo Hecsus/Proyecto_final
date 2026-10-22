@@ -2,7 +2,7 @@
 
 Esta carpeta reúne la documentación de las cinco fases de PF89. **PKI y HTTPS están implantados y se han realizado las pruebas técnicas desde Kali.** Los resultados constan en las guías y evidencias. Las evidencias de PF88 conservadas en el proyecto corresponden a la primera entrega.
 
-| Fase | Qué haremos | Cómo lo comprobaremos | Estado |
+| Fase | Trabajo de la fase | Comprobación | Estado |
 |---|---|---|---|
 | 1. Arquitectura | Incorporar Nginx, TLS, CA externa, redes y observación de Suricata al esquema | Diagrama y explicación coherentes con WordPress/MariaDB | Esquema actualizado |
 | 2. PKI | Crear CA externa y clave/CSR del servidor, firmar e instalar certificados | Tabla de confianza con y sin CA, SAN, nombre erróneo, vigencia y claves coincidentes | Ejecutada y verificada |
@@ -13,9 +13,9 @@ Esta carpeta reúne la documentación de las cinco fases de PF89. **PKI y HTTPS 
 ## Recorrido realizado y reproducción
 
 1. Conservar PF88 y comprobar la copia PF89: arranque, IP, WordPress, MariaDB, SSH, Suricata y registros. Revisar correcciones anteriores y disponer de respaldo recuperable antes de modificar.
-2. Elegir el entorno A para la CA: Linux/WSL o una VM de administración separada. No crear la CA en Ubuntu del videoclub. Reutilizar una máquina de laboratorio adecuada si ya existe.
+2. Utilizar Kali como entorno A de la CA, separado de REWIND. No crear la CA en Ubuntu del videoclub. Reutilizar una máquina de laboratorio adecuada si ya existe.
 3. Confirmar el nombre `videoclub.rewind.test` y seguir la fase 2 paso a paso. Usar una carpeta temporal de usuario y proteger las claves con permisos 600.
-4. Solo después de verificar la PKI, aplicar la fase 3 al despliegue real. El Compose principal sigue siendo el de partida; no se ha sustituido por una plantilla nueva.
+4. Solo después de verificar la PKI, aplicar la fase 3 al despliegue real. El Compose conserva WordPress, MariaDB y sus volúmenes e incorpora Nginx.
 5. Ejecutar las pruebas de fase 4 y completar resultados/evidencias; cerrar la documentación y la reproducción en fase 5.
 
 ## Guías
@@ -37,3 +37,14 @@ Acceso de comprobación elegido: Kali como cliente, con curl --cacert y --resolv
 En la terminal de REWIND, la cuenta rewind utiliza sudo para Docker; no pertenece al grupo docker. Las guías muestran sudo docker para que las órdenes puedan repetirse con esa cuenta.
 
 - [Incidencias y soluciones reales](incidencias.md).
+
+## Acceso a las evidencias
+
+| Fase | Índice de resultados |
+|---|---|
+| 2. PKI | [CA, CSR, emisión y verificación](evidencias/fase2/README.md) |
+| 3. HTTPS | [Respaldo previo y pruebas desde Kali](evidencias/fase3/README.md) |
+| 4. Auditoría y monitorización | [TLS, captura y alertas de Suricata](evidencias/fase4/README.md) |
+| 5. Recuperación y continuidad | [Restauración SQL, persistencia y arranque](evidencias/fase5/README.md) |
+
+Las evidencias conservan la fecha de la prueba original. Una revisión de documentación no significa que se hayan repetido las pruebas del laboratorio.

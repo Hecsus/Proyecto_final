@@ -4,22 +4,22 @@
 
 ## Última comprobación
 
-| Comprobación solicitada | Estado | Evidencia |
+| Comprobación solicitada | Estado y alcance | Evidencia |
 |---|---|---|
-| Diagrama definitivo acorde al despliegue | Comprobado en laboratorio | Guías y evidencias de fases 2–5 |
-| Directorio del despliegue real identificado | Comprobado en laboratorio | Guías y evidencias de fases 2–5 |
-| Certificados instalados y permisos revisados | Comprobado en laboratorio | Guías y evidencias de fases 2–5 |
-| Compose y Nginx coherentes y válidos | Comprobado en laboratorio | Guías y evidencias de fases 2–5 |
-| Procedimiento de recuperación revisado | Comprobado en laboratorio | Guías y evidencias de fases 2–5 |
-| Reproducibilidad comprobada en un entorno controlado | Comprobado en laboratorio | Guías y evidencias de fases 2–5 |
-| Claves privadas protegidas | Comprobado en laboratorio | Guías y evidencias de fases 2–5 |
-| .gitignore y cambios revisados | Revisados antes de publicar | Secretos, VM y material privado excluidos |
-| HTTPS confiable desde cliente | Comprobado en laboratorio | Guías y evidencias de fases 2–5 |
-| HTTP redirige a HTTPS | Comprobado en laboratorio | Guías y evidencias de fases 2–5 |
-| WordPress y MariaDB funcionales | Comprobado en laboratorio | Guías y evidencias de fases 2–5 |
-| Suricata, alertas y registros disponibles | Comprobado en laboratorio | Guías y evidencias de fases 2–5 |
+| Diagrama definitivo acorde al despliegue | Esquema y configuración documentados | [Arquitectura](fase1-arquitectura.md) y [configuración Nginx](../../nginx/default.conf) |
+| Directorio del despliegue real identificado | /home/rewind/Proyecto_final, documentado en la guía | [Despliegue HTTPS](fase3-https-docker.md) |
+| Certificados instalados y permisos revisados | Clave root:root 600; certificados root:root 644 | [Instalación y verificación](evidencias/fase2/PF89-F2-instalacion-verificacion.txt) y [arranque](evidencias/fase5/PF89-F5-arranque-limpio.txt) |
+| Compose y Nginx válidos | Sintaxis y publicaciones comprobadas | [Configuración](evidencias/fase4/PF89-F4-configuracion-real.txt) y [arranque](evidencias/fase5/PF89-F5-arranque-limpio.txt) |
+| Recuperación SQL | Respaldo importado y consultado en base temporal; no sustituye una recuperación completa de la VM | [Prueba de restauración](evidencias/fase5/PF89-F5-recuperacion-continuidad.txt) |
+| Recreación y continuidad | WordPress y Nginx recreados; HTTPS 200 y volúmenes conservados | [Resultado de recreación](evidencias/fase5/PF89-F5-recuperacion-continuidad.txt) |
+| Clave del servidor protegida | Permiso 600 y montaje de solo lectura | [Permisos](evidencias/fase5/PF89-F5-arranque-limpio.txt) y [montajes](evidencias/fase5/PF89-F5-recuperacion-continuidad.txt) |
+| Exclusión de secretos | Reglas de exclusión del repositorio; no es una prueba de ejecución | [.gitignore](../../.gitignore) |
+| HTTPS confiable desde cliente | Validación con CA desde Kali | [Pruebas del cliente](evidencias/fase3/PF89-F3-F4-cliente-https-tls.txt) |
+| HTTP redirige a HTTPS | Respuesta 301 registrada | [Captura y logs](evidencias/fase4/PF89-F4-captura-correlacion.txt) |
+| WordPress y MariaDB | Contenido conservado y SQL recuperable en el ensayo realizado | [Datos y recuperación](evidencias/fase5/PF89-F5-recuperacion-continuidad.txt) |
+| Suricata, alertas y registros | SID 1000002 rev2 correlacionado con Nginx | [Alerta y petición](evidencias/fase5/PF89-F5-recuperacion-continuidad.txt) |
 
-## Documentación que hay que completar
+## Documentación incluida
 
 - Arquitectura real: cliente, CA externa, servidor, servicios, puertos, redes y terminación TLS.
 - PKI: algoritmos, creación, emisión, instalación y pruebas positivas y negativas.
@@ -30,9 +30,9 @@
 
 El README orienta al lector hacia estas guías y diferencia lo comprobado de lo pendiente. Los certificados públicos y la CSR están en pki/. No publicar claves privadas, .env real, copias SQL, contraseñas ni exportaciones de la VM.
 
-Mantener PF88 en su carpeta y rama principal como referencia. Los cambios de PF89 se preparan y publican en su rama propia. No se necesita eliminar los recursos anteriores para adoptar la estructura orientativa del profesor.
+PF88 se conserva en su carpeta independiente y en la rama pf88-entrega. La versión actual de PF89 está publicada en main; la rama pf89 conserva también el trabajo de esa fase. No se necesita eliminar los recursos anteriores para adoptar la estructura orientativa del profesor.
 
-Cuando se genere el informe final PDF, utilizar el mismo contenido que su Markdown y revisar visualmente diagramas, tablas, capturas y saltos de página. El audio de estudio se mantiene aparte de los documentos de entrega.
+El informe PDF y su Markdown contienen la misma información. Antes de reemplazarlos, comprobar diagramas, tablas y saltos de página. El audio de estudio se mantiene aparte de los documentos de entrega.
 
 ## Recuperación y reproducción comprobadas
 
