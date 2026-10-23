@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-labelledby="title desc">
+  <title id="title">REWIND 1999 — Videoclub de laboratorio</title>
+  <desc id="desc">Una cinta VHS acompaña el nombre del proyecto y sus tecnologías principales.</desc>
+  <rect width="1200" height="250" rx="18" fill="#132b3b"/>
+  <path d="M0 220H1200" stroke="#e6b967" stroke-width="6"/>
+  <g transform="translate(48 48)">
+    <rect width="270" height="145" rx="14" fill="#243e50" stroke="#e6b967" stroke-width="3"/>
+    <rect x="24" y="24" width="222" height="68" rx="9" fill="#f4efdf"/>
+    <circle cx="69" cy="58" r="25" fill="#132b3b"/><circle cx="201" cy="58" r="25" fill="#132b3b"/>
+    <circle cx="69" cy="58" r="10" fill="#e6b967"/><circle cx="201" cy="58" r="10" fill="#e6b967"/>
+    <path d="M88 43H182M88 73H182" stroke="#132b3b" stroke-width="5"/>
+    <text x="135" y="123" text-anchor="middle" fill="#e6b967" font-family="Segoe UI,Arial,sans-serif" font-size="19" letter-spacing="4">VHS · 1999</text>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="365" y="101" fill="#f4efdf" font-size="58" font-weight="700" letter-spacing="3">REWIND 1999</text>
+    <text x="368" y="141" fill="#e6b967" font-size="24">Videoclub ficticio · Proyecto integrado de ciberseguridad</text>
+    <text x="368" y="181" fill="#bcd0da" font-size="20">Ubuntu · Docker · WordPress · MariaDB · Nginx · Suricata</text>
+  </g>
+</svg>

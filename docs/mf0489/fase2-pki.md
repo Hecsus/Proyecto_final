@@ -4,6 +4,8 @@ Proyecto REWIND 1999 · Daniel León Martínez · Individual.
 
 **Estado: ejecutada y verificada en el laboratorio.** CA en Kali (192.168.133.129) y servidor REWIND en Ubuntu (192.168.133.133). Las instrucciones permiten repetir el procedimiento con claves nuevas; no volver a generar ni sobrescribir las claves existentes. Las salidas reales están enlazadas al final.
 
+Los pasos manuales de esta guía también están organizados en [scripts didácticos de PF89](../../scripts/pf89/README.md). Lee primero qué equipo corresponde a cada uno. La CA y la clave del servidor actuales no deben regenerarse.
+
 ## 1. Qué vamos a construir
 
 Una PKI permite identificar al servidor mediante un certificado firmado por una autoridad certificadora (CA). La CA del laboratorio será nuestra emisora. El navegador necesitará confiar en su certificado público para validar la web sin excepciones.

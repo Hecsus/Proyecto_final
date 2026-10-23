@@ -1,0 +1,13 @@
+OK: sintaxis Bash de los cinco scripts
+OK: creación interactiva de CA en carpeta aislada
+OK: permiso600 de claveCA
+OK: rechazo de sobrescritura de CA
+OK: claveRSA3072 y CSR del servidor
+OK: rechazo de sobrescritura de clave del servidor
+OK: cancelación de firma sin emitir certificado
+OK: firma interactiva y validación del certificado
+OK: rechazo de sobrescritura de certificado firmado
+OK: verificaciones PKI positivas y nombre incorrecto
+OK: petición de IP antes de iniciar pruebasHTTPS
+OK: HTTPS local y TLS1.2/1.3 del servicio existente
+Ensayo aislado terminado. No se sustituyeron claves ni certificados del laboratorio. Las pruebasHTTPS fueron locales, no desdeKali.

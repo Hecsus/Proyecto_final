@@ -1,0 +1,37 @@
+Redirección HTTP: revisar respuesta 301 y destino HTTPS
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.30.6
+Date: Fri, 23 Oct 2026 18:09:27 GMT
+Content-Type: text/html
+Content-Length: 169
+Connection: keep-alive
+Location: https://videoclub.rewind.test/
+
+Portada HTTPS: confianza y nombre verificados
+HTTPS: HTTP 200
+Comprobación -tls1_2
+Connecting to 192.168.133.133
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.2
+Ciphersuite: ECDHE-RSA-AES256-GCM-SHA384
+Peer certificate: CN=videoclub.rewind.test
+Hash used: SHA256
+Signature type: rsa_pss_rsae_sha256
+Verification: OK
+Verified peername: videoclub.rewind.test
+Supported Elliptic Curve Point Formats: uncompressed:ansiX962_compressed_prime:ansiX962_compressed_char2
+Peer Temp Key: X25519, 253 bits
+DONE
+Comprobación -tls1_3
+Connecting to 192.168.133.133
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=videoclub.rewind.test
+Hash used: SHA256
+Signature type: rsa_pss_rsae_sha256
+Verification: OK
+Verified peername: videoclub.rewind.test
+Negotiated TLS1.3 group: X25519MLKEM768
+DONE
+Para comparar HTTP/HTTPS y correlacionar Suricata con Nginx, seguir la fase 4.

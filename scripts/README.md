@@ -1,5 +1,7 @@
 # Scripts del laboratorio
 
+🔐 Para crear la CA, generar la CSR, firmar y verificar certificados y comprobar HTTPS, consulta los [scripts específicos de PF89](pf89/README.md). Están separados de los scripts iniciales de instalación.
+
 Ejecutar desde una copia del proyecto dentro de Ubuntu. Leer el script antes de utilizarlo. Las contraseñas se guardan en el .env local, excluido de GitHub.
 
 | Script | Función | Cuándo utilizarlo |
