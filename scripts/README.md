@@ -2,7 +2,7 @@
 
 🔐 Para crear la CA, generar la CSR, firmar y verificar certificados y comprobar HTTPS, consulta los [scripts específicos de PF89](pf89/README.md). Están separados de los scripts iniciales de instalación.
 
-Ejecutar desde una copia del proyecto dentro de Ubuntu. Leer el script antes de utilizarlo. Las contraseñas se guardan en el .env local, excluido de GitHub.
+Los scripts de la tabla siguiente se ejecutan desde una copia del proyecto en Ubuntu. Los específicos de PF89 indican si corresponden a Kali o REWIND. Leer cada script antes de utilizarlo. Las contraseñas de MariaDB y de su usuario de aplicación se definen en el `.env` local, excluido de GitHub. La contraseña de la CA la solicita OpenSSL al crear o utilizar su clave; no se guarda en `.env`. La contraseña de acceso a WordPress se gestiona en la propia aplicación.
 
 | Script | Función | Cuándo utilizarlo |
 |---|---|---|
@@ -20,5 +20,7 @@ bash scripts/06_arrancar_servicios.sh
 ```
 
 Este script espera a que MariaDB acepte conexiones, arranca WordPress y Nginx, valida la configuración de Nginx y solicita la portada HTTPS. Usa el certificado público de la CA y el nombre videoclub.rewind.test. La comprobación local no sustituye las pruebas desde Kali ni la validación de las alertas de Suricata.
+
+La [prueba completa del script 06 en REWIND](../docs/mf0489/evidencias/scripts/arranque06-completo.txt) terminó correctamente con los contenedores ya activos. No equivale a reconstruir la VM desde cero.
 
 No ejecutar `docker compose down -v` como solución a un fallo: elimina los volúmenes y sus datos. Los scripts de instalación se conservan para reproducir la preparación, no para ejecutarlos otra vez sobre una VM ya configurada sin revisar sus cambios.

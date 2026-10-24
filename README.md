@@ -6,7 +6,7 @@
 
 Un videoclub ficticio para aprender a desplegar, administrar, proteger y monitorizar una infraestructura Linux. WordPress muestra el catálogo, MariaDB conserva los datos y Nginx ofrece acceso mediante HTTPS. El contenido del videoclub es ficticio y las pruebas se limitan al laboratorio.
 
-**📚 [Fases de PF89](docs/mf0489/README.md) · 🛠️ [Scripts](scripts/README.md) · 🧪 [Evidencias](#-evidencias-de-pf89) · 📄 [Informe PDF](entrega/PF89_REWIND_1999.pdf)**
+**📚 [Fases de PF89](#-documentación-de-pf89) · 🛠️ [Scripts](scripts/README.md) · 🧪 [Evidencias](#-evidencias-de-pf89)**
 
 ## 🧭 Estado del proyecto
 
@@ -14,9 +14,8 @@ Un videoclub ficticio para aprender a desplegar, administrar, proteger y monitor
 |---|---|---|
 | PF88 · Infraestructura y monitorización | Ubuntu, SSH, Docker, WordPress, MariaDB, Suricata y línea base | [Resultados de PF88](docs/RESULTADOS_REALES.md) |
 | PF89 · Comunicaciones seguras | CA externa, certificados, Nginx, HTTPS, auditoría TLS y correlación de registros | [Guías de las cinco fases](docs/mf0489/README.md) |
-| Reproducción | Comandos explicados y scripts por tarea | [Orden de despliegue](docs/mf0489/guia-despliegue.md) y [scripts de PF89](scripts/pf89/README.md) |
 
-La versión actual se encuentra en `main`. La entrega de PF88 se conserva en la rama `pf88-entrega` y en su carpeta independiente. Las evidencias distinguen las pruebas originales de las revisiones posteriores; una actualización de documentación no implica haber repetido todo el laboratorio.
+La versión actual está en `main`; `pf89` conserva una versión anterior. PF88 se mantiene en `pf88-entrega` y en una carpeta independiente. Las fechas de las evidencias corresponden a las pruebas realizadas, no a las revisiones de documentación.
 
 ## 🖥️ Componentes y puertos
 
@@ -68,18 +67,11 @@ TLS termina en Nginx. Añadir HTTPS en la entrada no cifra por sí solo las comu
 
 🔎 **Consulta adicional:** [Requisitos y tablas](docs/mf0489/revision-requisitos.md) · [Incidencias y soluciones](docs/mf0489/incidencias.md)
 
-## 🛠️ Scripts para repetir las tareas
+## 🛠️ Repetir las tareas
 
-| Grupo | Contenido | Acceso |
-|---|---|---|
-| Preparación inicial | Instalación de SSH, Docker y Suricata | [Índice general](scripts/README.md) |
-| PKI de PF89 | Crear CA y CSR, firmar y verificar certificados | [Scripts 07–10](scripts/pf89/README.md) |
-| Pruebas HTTPS | Comprobar HTTP, HTTPS y TLS desde Kali | [Script 11](scripts/pf89/11_comprobar_https.sh) |
-| Registros y arranque | Conservar logs y arrancar los servicios de PF89 | [Índice general](scripts/README.md) |
+Sigue el [orden de despliegue](docs/mf0489/guia-despliegue.md). El [índice de scripts](scripts/README.md) distingue la preparación inicial de los [scripts de PF89](scripts/pf89/README.md): crear CA y CSR, firmar, verificar y comprobar HTTPS. Cada uno indica si se utiliza en Kali o REWIND.
 
-Lee las instrucciones antes de ejecutar: cada script indica si corresponde a Kali o a REWIND. Para recrear claves utiliza una copia nueva del laboratorio. Los scripts nuevos de reproducción no cambian las evidencias de la ejecución original ni deben ejecutarse para sobrescribir sus claves.
-
-🧪 [Comprobaciones de los scripts](docs/mf0489/evidencias/scripts/README.md): generación y firma en un ensayo aislado, protecciones contra sobrescritura y HTTPS desde Kali.
+Para generar claves nuevas utiliza una copia nueva del laboratorio. Las [pruebas de los scripts](docs/mf0489/evidencias/scripts/README.md) indican qué se ejecutó y con qué alcance.
 
 ## 🧪 Evidencias de PF89
 

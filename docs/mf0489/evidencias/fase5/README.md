@@ -7,3 +7,6 @@ Salidas conservadas de las comprobaciones en el laboratorio. Los errores esperad
 - [PF89-F5-recuperacion-continuidad](PF89-F5-recuperacion-continuidad.txt)
 
 - [Arranque limpio de REWIND](PF89-F5-arranque-limpio.txt)
+
+
+La [prueba posterior del script 06](../scripts/README.md) incluye su instalación y ejecución completa en REWIND con los contenedores ya activos. Es una comprobación distinta de la revisión local anterior.

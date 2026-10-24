@@ -1,0 +1,41 @@
+Prueba del script 06 en el despliegue PF89
+2026-10-24T00:51:57+02:00
+rewind-pf88
+rewind
+Copia instalada (SHA256)
+c68d303c0aeda35cbdaba690e1efbbc6b2312da891580c94ec23f4bdd68f25c1  scripts/06_arrancar_servicios.sh
+Sintaxis: correcta; inicio de ejecución completa
+[sudo] password for rewind: 
+[+] up 1/1
+ ✔ Container rewind-db Running                                              0.0s
+[+] up 1/1
+ ✔ Container rewind-db Running                                              0.0s
+Esperando a que MariaDB acepte conexiones...
+[+] up 3/3
+ ✔ Container rewind-wordpress Running                                       0.0s
+ ✔ Container rewind-proxy     Running                                       0.0s
+ ✔ Container rewind-db        Running                                       0.0s
+[+] up 3/3
+ ✔ Container rewind-wordpress Running                                       0.0s
+ ✔ Container rewind-proxy     Running                                       0.0s
+ ✔ Container rewind-db        Running                                       0.0s
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+WordPress responde mediante HTTPS: HTTP 200; CA y nombre verificados.
+Ejecución completa del script 06: correcta
+Servicios del host
+active
+active
+active
+Contenedores
+NAME               IMAGE                           COMMAND                  SERVICE         CREATED       STATUS          PORTS
+rewind-db          mariadb:11.4                    "docker-entrypoint.s…"   db              5 weeks ago   Up 46 seconds   3306/tcp
+rewind-proxy       nginx:stable-alpine             "/docker-entrypoint.…"   reverse-proxy   4 days ago    Up 46 seconds   0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
+rewind-wordpress   wordpress:7.0.2-php8.3-apache   "docker-entrypoint.s…"   wordpress       4 days ago    Up 45 seconds   80/tcp
+Volúmenes del proyecto
+DRIVER    VOLUME NAME
+local     rewind_db_data
+local     rewind_wordpress_data
+Certificado público
+/etc/ssl/certs/servidor.crt: OK
+Fin de comprobación; no se detuvieron servicios ni eliminaron volúmenes.

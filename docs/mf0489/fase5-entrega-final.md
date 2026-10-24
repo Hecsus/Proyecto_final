@@ -30,7 +30,7 @@
 
 El README orienta al lector hacia estas guías y diferencia lo comprobado de lo pendiente. Los certificados públicos y la CSR están en pki/. No publicar claves privadas, .env real, copias SQL, contraseñas ni exportaciones de la VM.
 
-PF88 se conserva en su carpeta independiente y en la rama pf88-entrega. La versión actual de PF89 está publicada en main; la rama pf89 conserva también el trabajo de esa fase. No se necesita eliminar los recursos anteriores para adoptar la estructura orientativa del profesor.
+PF88 se conserva en su carpeta independiente y en la rama pf88-entrega. La versión actual de PF89 está publicada en main; la rama pf89 conserva una versión anterior de esa fase. Para consultar los últimos cambios debe utilizarse main. No se necesita eliminar los recursos anteriores para adoptar la estructura orientativa del profesor.
 
 El informe PDF y su Markdown contienen la misma información. Antes de reemplazarlos, comprobar diagramas, tablas y saltos de página. El audio de estudio se mantiene aparte de los documentos de entrega.
 
@@ -45,3 +45,8 @@ El punto VMware PF89-base-antes-PKI se creó correctamente y aparece en listSnap
 [Resultado real de recuperación y continuidad](evidencias/fase5/PF89-F5-recuperacion-continuidad.txt). El repositorio contiene configuraciones y evidencias; las copias de seguridad con datos y las claves privadas permanecen en el laboratorio.
 
 También se reinició REWIND y se comprobó red, servicios y HTTPS200. [Salida del arranque limpio](evidencias/fase5/PF89-F5-arranque-limpio.txt).
+
+
+## Revisión posterior del script de arranque
+
+Se instaló y ejecutó el script 06 actualizado desde la cuenta rewind, con sudo para Docker. Terminó con HTTPS 200 y verificación de CA y nombre correcta. Los contenedores ya estaban arrancados; no se presenta como una reconstrucción completa ni como una prueba con contenedores detenidos. [Resultados y alcance](evidencias/scripts/README.md).
