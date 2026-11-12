@@ -13,11 +13,14 @@
 *.vmsn
 *.nvram
 vmware/
+entrega/
 downloads/
 
 # Material privado
 private/
 00_CONTROL/
+experimentos/
+version_entrega_rutas/
 secrets/
 whitebox/
 backups/

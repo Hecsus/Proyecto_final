@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">REWIND 1999 — Videoclub de laboratorio</title>
+  <desc id="desc">Cabecera de estilo retro con una cinta VHS, los colores del sitio web y el nombre del proyecto.</desc>
+  <defs>
+    <pattern id="lines" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 7.5H8" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+    <linearGradient id="cassette" x2="0" y2="1"><stop stop-color="#f5efdf"/><stop offset="1" stop-color="#d9ceb7"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-40%" width="160%" height="180%"><feDropShadow dx="0" dy="13" stdDeviation="11" flood-color="#020408" flood-opacity=".48"/></filter>
+  </defs>
+
+  <rect width="1200" height="320" fill="#0c1322"/>
+  <rect width="1200" height="320" fill="url(#lines)"/>
+  <rect width="1200" height="36" fill="#f97465"/>
+  <text x="54" y="24" fill="#0c1322" font-family="Courier New,monospace" font-size="14" font-weight="700" letter-spacing="2">REWIND VIDEO CLUB  /  ARCHIVO 1999  /  LABORATORIO</text>
+  <text x="1148" y="24" text-anchor="end" fill="#0c1322" font-family="Courier New,monospace" font-size="13" font-weight="700">● REC</text>
+
+  <g opacity=".34" transform="translate(736 61) rotate(-8)">
+    <rect width="55" height="194" rx="5" fill="#253b4e" stroke="#75ddcc"/>
+    <text transform="translate(28 177) rotate(-90)" fill="#f5efdf" font-family="Courier New,monospace" font-size="13" letter-spacing="1">LA MATRIZ DEL ALQUILER</text>
+  </g>
+  <g opacity=".34" transform="translate(807 55) rotate(5)">
+    <rect width="55" height="194" rx="5" fill="#513a44" stroke="#f97465"/>
+    <text transform="translate(28 176) rotate(-90)" fill="#f5efdf" font-family="Courier New,monospace" font-size="13" letter-spacing="1">PARQUE DE CINTAS</text>
+  </g>
+
+  <text x="54" y="91" fill="#75ddcc" font-family="Courier New,monospace" font-size="16" font-weight="700" letter-spacing="3">EST. 1999  ·  UNA CINTA, MUCHAS HISTORIAS</text>
+  <text x="49" y="186" fill="#f5efdf" font-family="Georgia,serif" font-size="91" font-weight="700" letter-spacing="-5">REWIND</text>
+  <text x="502" y="186" fill="#f97465" font-family="Georgia,serif" font-size="91" font-weight="700" letter-spacing="-6">1999</text>
+  <text x="54" y="229" fill="#c6cdd0" font-family="Arial,sans-serif" font-size="22">Un videoclub ficticio. Una infraestructura real de laboratorio.</text>
+  <rect x="54" y="255" width="434" height="2" fill="#75ddcc"/>
+  <text x="54" y="287" fill="#aab6c0" font-family="Courier New,monospace" font-size="15" letter-spacing="1">UBUNTU  /  DOCKER  /  WORDPRESS  /  SURICATA</text>
+
+  <g transform="rotate(-8 994 177)" filter="url(#shadow)">
+    <rect x="852" y="87" width="291" height="187" rx="18" fill="url(#cassette)" stroke="#46515a" stroke-width="8"/>
+    <rect x="879" y="109" width="237" height="82" rx="8" fill="#fffaf0" stroke="#a99e88" stroke-width="2"/>
+    <text x="998" y="143" text-anchor="middle" fill="#0c1322" font-family="Courier New,monospace" font-size="22" font-weight="700" letter-spacing="3">REWIND</text>
+    <text x="998" y="173" text-anchor="middle" fill="#c3564f" font-family="Courier New,monospace" font-size="16" font-weight="700" letter-spacing="2">SIDE A  ·  1999</text>
+    <rect x="897" y="205" width="199" height="47" rx="23" fill="#263540" stroke="#879194" stroke-width="4"/>
+    <circle cx="941" cy="229" r="17" fill="#53616b" stroke="#d9d3c6" stroke-width="7" stroke-dasharray="6 5"/>
+    <circle cx="1053" cy="229" r="17" fill="#53616b" stroke="#d9d3c6" stroke-width="7" stroke-dasharray="6 5"/>
+    <path d="M960 229H1034" stroke="#d9d3c6" stroke-width="5"/>
+  </g>
+  <rect y="313" width="1200" height="7" fill="#75ddcc"/>
+</svg>
