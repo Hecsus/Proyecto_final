@@ -31,6 +31,6 @@ A fictional video store has reopened its tape catalogue. Its website and old ser
 
 **EN:** The website has a home page, a film catalogue and an archive. The archive presents all four routes. The rules appear on every page.
 
-**ES:** Realiza pruebas solo contra la máquina asignada y conserva los registros para el análisis posterior.
+**ES:** Realiza pruebas solo contra la máquina asignada. No borres ni alteres sus registros.
 
-**EN:** Test only the assigned machine and keep its logs for the later investigation.
+**EN:** Test only the assigned machine. Do not delete or alter its logs.

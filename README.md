@@ -105,7 +105,7 @@ La ruta principal comienza en la web, continúa con una cuenta limitada de Ubunt
 
 El [resumen de PF90](docs/mf0490/README.md) explica el diseño y el alcance de las pruebas locales. El [código del sitio WordPress](config/wordpress/README.md) documenta sus seis páginas, carteles y animación. La [ficha para jugadores](docs/mf0490/FICHA_JUGADOR.md) presenta el objetivo sin revelar la solución.
 
-La OVA se importó como una VM nueva y se comprobó desde Kali. **La prueba en TryHackMe y la auditoría cruzada siguen pendientes**; los resultados locales no se presentan como prueba de esas fases.
+La OVA se importó como una VM nueva y se comprobó desde Kali hasta las dos banderas.
 
 **Cartelera del videoclub**
 
