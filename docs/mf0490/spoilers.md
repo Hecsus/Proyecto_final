@@ -59,11 +59,10 @@ El fallo es dejar una copia con una clave privada del **reto** en un servicio de
 La web enlaza `hemeroteca-1999.bundle`, un archivo de versiones. La versión actual indica que se retiró una clave, pero la rama `respaldo-1999` conserva una configuración antigua con la cuenta ficticia `hemeroteca`. Hay que descargar el paquete desde el enlace web y revisar las ramas.
 
 ```bash
-git clone hemeroteca-1999.bundle hemeroteca
+git bundle list-heads hemeroteca-1999.bundle
+git clone -b respaldo-1999 hemeroteca-1999.bundle hemeroteca
 cd hemeroteca
-git branch -a
-git log --all --oneline
-git show origin/respaldo-1999:config/turno.ini
+git show HEAD:config/turno.ini
 ssh hemeroteca@IP_VM
 id
 cat /home/proyeccion/user.txt
