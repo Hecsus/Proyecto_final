@@ -19,6 +19,10 @@ Un videoclub ficticio ha recuperado su catálogo de cintas. La web y los servici
 
 Si tu equipo no resuelve el nombre de la web, añade a su archivo `hosts` la IP de la VM seguida de `videoclub.rewind.test`. Espera a que WordPress termine de iniciar después del arranque.
 
+### Aviso del certificado en la AttackBox
+
+El HTTPS del videoclub utiliza un certificado firmado por nuestra CA de laboratorio. Firefox de la AttackBox puede mostrar «Warning: Potential Security Risk Ahead» o «Not Secure» porque todavía no conoce esa CA. Comprueba que la dirección es exactamente `https://videoclub.rewind.test` y que estás dentro de la Room asignada. Para esta práctica puedes abrir **Advanced** y continuar al sitio; esa aceptación solo corresponde a este laboratorio. Otra opción es instalar el certificado **público** de la CA en el navegador. No hace falta ninguna clave privada para jugar.
+
 La web tiene portada, catálogo y archivo. El catálogo presenta películas ficticias; el archivo reúne las cuatro rutas. Las normas aparecen en todas las páginas.
 
 Realiza pruebas solo contra la máquina asignada. No borres ni alteres sus registros.
@@ -41,6 +45,10 @@ A fictional video store has reopened its tape catalogue. Its website and old ser
 | Flags | `user.txt` and `root.txt` |
 
 If your computer cannot resolve the website name, add the VM's IP address followed by `videoclub.rewind.test` to its `hosts` file. Give WordPress a moment to start after boot.
+
+### Certificate warning in the AttackBox
+
+The video store uses an HTTPS certificate signed by our lab CA. AttackBox Firefox may show “Warning: Potential Security Risk Ahead” or “Not Secure” because it does not yet trust that CA. Check that the address is exactly `https://videoclub.rewind.test` and that you are in the assigned Room. For this lab, you can open **Advanced** and continue to the site; this exception applies only to this lab. You can also import the CA's **public** certificate into the browser. No private key is needed to play.
 
 The website has a home page, a film catalogue and an archive. The archive presents all four routes. The rules appear on every page.
 
