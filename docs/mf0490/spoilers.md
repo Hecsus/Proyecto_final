@@ -1,6 +1,6 @@
 # REWIND 1999 — SPOILERS 🎞️
 
-> ⚠️ **Si vas a resolver la máquina, deja de leer aquí.** Este archivo explica cómo encontrar las cuatro entradas y las cuatro escaladas. Consultarlo antes de jugar revela el recorrido del reto. Está pensado para Daniel y el profesor.
+> ⚠️ **Si vas a resolver la máquina, deja de leer aquí.** Este archivo explica cómo encontrar las cuatro entradas y las cuatro escaladas. Consultarlo antes de jugar revela el recorrido del reto.
 >
 > **Player warning:** This page reveals all four entry paths and all four privilege escalation paths. Stop reading if you want to solve the challenge yourself.
 
@@ -173,3 +173,4 @@ El fallo es guardar una contraseña reutilizable en una copia que otros usuarios
 Las cuatro entradas llegaron al mismo `user.txt` y las cuatro escaladas permitieron leer el mismo `root.txt` desde la OVA bilingüe importada en VMware. Se comprobó también que los scripts modificados durante las pruebas volvieron a su contenido original. Las evidencias detalladas y los valores de las banderas están en el dossier **privado** del creador; este archivo no sustituye ese dossier.
 
 > **Aviso para compartir:** el repositorio está privado. Este archivo no debe mostrarse a los jugadores antes de que terminen el reto. Una advertencia escrita no impide que alguien con acceso al repositorio lo lea.
+
