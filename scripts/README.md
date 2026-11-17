@@ -1,6 +1,6 @@
 # Scripts del laboratorio
 
-🔐 Para crear la CA, generar la CSR, firmar y verificar certificados y comprobar HTTPS, consulta los [scripts específicos de PF89](pf89/README.md). Están separados de los scripts iniciales de instalación.
+🔐 Para crear la CA, generar la CSR, firmar y verificar certificados y comprobar HTTPS, consulta los [scripts específicos de PF89](pf89/README.md). Para el arranque de la máquina final con 512 MB, consulta el [script de PF90](pf90/README.md). Están separados de los scripts iniciales de instalación.
 
 Los scripts de la tabla siguiente se ejecutan desde una copia del proyecto en Ubuntu. Los específicos de PF89 indican si corresponden a Kali o REWIND. Leer cada script antes de utilizarlo. Las contraseñas de MariaDB y de su usuario de aplicación se definen en el `.env` local, excluido de GitHub. La contraseña de la CA la solicita OpenSSL al crear o utilizar su clave; no se guarda en `.env`. La contraseña de acceso a WordPress se gestiona en la propia aplicación.
 

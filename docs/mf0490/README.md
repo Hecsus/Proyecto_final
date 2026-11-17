@@ -28,8 +28,19 @@ Las capturas se tomaron desde Kali contra la OVA importada. Se comprobaron las s
 | Sitio web | Seis páginas, selector ES/EN, seis carteles y pistas accesibles |
 | Recorrido desde Kali | Las cuatro entradas llegaron a `user.txt` y las cuatro escaladas a `root.txt` |
 | Cuenta independiente del profesor | Acceso SSH y privilegios `sudo` comprobados |
+| OVA corregida e importada | Swap activo, HTTPS 200 tras el arranque, cuatro entradas y cuatro escaladas desde Kali |
 
 Estas comprobaciones se hicieron en VMware con Kali como cliente. Después de arrancar la VM hay que esperar a que MariaDB y WordPress terminen de iniciarse antes de abrir la web.
+
+### Arranque con 512 MB
+
+La VM reserva 1 GB del disco como memoria de intercambio. Una unidad de `systemd` lo activa antes de Docker; el [script y los pasos](../../scripts/pf90/README.md) permiten repetir la configuración. Se comprobó que el intercambio vuelve a estar activo tras reiniciar. Durante los primeros segundos la web puede responder con un error temporal mientras arrancan MariaDB y WordPress; la comprobación de la portada se repite cuando los tres contenedores están activos.
+
+La nota pública de la trastienda se presenta con codificación UTF-8 para que las pistas en español e inglés se lean correctamente.
+
+Se conservaron las salidas de [arranque, swap y HTTPS](evidencias/arranque-512mb.txt) y de las [pistas comprobadas desde Kali](evidencias/pistas-bilingues-kali.txt). La primera salida se tomó cuando los contenedores ya estaban listos; el primer acceso inmediatamente después del reinicio todavía podía fallar durante el arranque.
+
+La [prueba de importación de la OVA corregida](evidencias/ova-corregida.txt) reúne el manifiesto, recursos, estado de servicios y resultado de las ocho rutas.
 
 ## Archivos del proyecto
 
@@ -38,4 +49,3 @@ La [ficha para jugadores](FICHA_JUGADOR.md) presenta el escenario y el objetivo 
 **Aviso: contiene spoilers.** [Spoilers — solución de las cuatro rutas](spoilers.md) explica cómo llegar a `user.txt` y `root.txt`. Si vas a resolver la máquina, consulta ese archivo después de intentarlo por tu cuenta.
 
 Las contraseñas literales, claves privadas, valores de las banderas y la OVA se conservan fuera de GitHub.
-

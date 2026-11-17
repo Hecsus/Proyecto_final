@@ -1,0 +1,11 @@
+active
+/swapfile 1024M  63M
+               total        used        free      shared  buff/cache   available
+Mem:           454Mi       295Mi       5,0Mi       3,0Mi       153Mi       134Mi
+Swap:          1,0Gi        63Mi       960Mi
+rewind-proxy Up 18 seconds
+rewind-wordpress Up 18 seconds
+rewind-db Up 18 seconds
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+HTTPS 200

@@ -1,0 +1,12 @@
+[Unit]
+Description=Activar swap del laboratorio REWIND
+After=local-fs.target
+Before=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/rewind-activar-swap.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

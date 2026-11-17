@@ -1,0 +1,29 @@
+OVA corregida importada como una VM nueva en VMware.
+Archivo: REWIND-1999-PF90-CORREGIDA.ova
+Tamaño: 3.103.931.904 bytes
+SHA-256: 6fcf953f4fc43fa1dce2c9f707fd0ffc944918e28ac44d699827f986261c8435
+OVFTool: The manifest validates; transferencia completada.
+Recursos declarados: 1 CPU, 512 MB de RAM, 12 GB de disco, red NAT.
+
+Tras el arranque de la importación:
+rewind-swap.service: active
+/swapfile: 1024 MB activos
+Contenedores: rewind-proxy, rewind-wordpress y rewind-db activos
+Nginx: configuración válida
+HTTPS: 502 mientras se iniciaban los contenedores; 200 al terminar el arranque.
+Nota de la trastienda: HTTP 200, Content-Type text/plain; charset=utf-8.
+
+Pruebas desde Kali sobre la VM importada:
+entrada web y DNS: correctas
+entrada FTP: correcta
+entrada Git: correcta
+escalada sudo: correcta
+escalada cron: correcta
+escalada SUID: correcta
+escalada de recuperación: correcta
+Las dos banderas conservaron sus hashes anteriores.
+Los scripts modificados durante sudo y cron se restauraron.
+La copia SUID temporal de la prueba de cron se retiró.
+SSH, Docker, Suricata, cron, dnsmasq, vsftpd y rewind-swap: activos.
+
+Esta prueba corresponde a VMware.
