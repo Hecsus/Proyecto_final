@@ -6,9 +6,9 @@ Un videoclub de barrio ha recuperado su archivo de cintas. Entre la portada, el 
 
 ### 🚀 Cómo entrar en el videoclub — Guía paso a paso
 
-**1. Inicia las máquinas.** Pulsa **Start Lab Machine** en esta Room y espera a que aparezca su IP. Después abre **Start AttackBox**. La **Lab Machine** es el videoclub que investigarás. La **AttackBox** es tu ordenador de pruebas dentro de TryHackMe. Espera unos minutos a que el videoclub termine de arrancar y copia la IP de la Lab Machine; puede cambiar en cada sesión.
+**1. Inicia el laboratorio.** Pulsa **Start Lab Machine** en esta Room y espera a que aparezca su IP. La **Lab Machine** es el videoclub que investigarás. Si no utilizas Kali con la VPN de TryHackMe, pulsa también **Start AttackBox**: será tu ordenador de pruebas. Espera unos minutos a que el videoclub termine de arrancar y copia la IP de la Lab Machine; puede cambiar en cada sesión.
 
-**2. Configura el nombre de la web.** Abre la terminal de la AttackBox. Copia este bloque y sustituye **solo** `IP_DE_LA_LAB_MACHINE` por la IP que muestra la Room, por ejemplo `10.x.x.x`:
+**2. Configura el nombre de la web.** Abre la terminal de la AttackBox o de tu Kali conectado por VPN. Copia este bloque y sustituye **solo** `IP_DE_LA_LAB_MACHINE` por la IP que muestra la Room, por ejemplo `10.x.x.x`:
 
 ```bash
 IP_VM=IP_DE_LA_LAB_MACHINE
@@ -19,7 +19,7 @@ getent hosts videoclub.rewind.test
 
 La primera línea guarda la IP de esta sesión. La segunda quita una dirección anterior del videoclub, si la hubiera. La tercera une la IP con el nombre ficticio y la última comprueba el resultado. Debe aparecer **la IP actual** seguida de `videoclub.rewind.test`.
 
-**3. Abre la web.** En la AttackBox, abre **Firefox** y escribe `https://videoclub.rewind.test` en la barra de direcciones. Utiliza el Firefox de la AttackBox: el navegador de tu PC no tiene por qué estar conectado a la red del laboratorio.
+**3. Abre la web.** En esa misma máquina atacante, abre **Firefox** y escribe `https://videoclub.rewind.test` en la barra de direcciones. El navegador de tu PC no tiene por qué estar conectado a la red del laboratorio.
 
 **4. Aviso del certificado.** El HTTPS del videoclub utiliza una autoridad certificadora creada para esta práctica. Firefox puede mostrar una advertencia porque no conoce esa autoridad. Comprueba que sigues en esta Room y que la dirección es exactamente `https://videoclub.rewind.test`. Solo entonces puedes abrir **Advanced** y continuar para este laboratorio. No hagas esto con páginas ajenas.
 
@@ -41,9 +41,9 @@ A neighbourhood video store has reopened its tape archive. Clues are hidden acro
 
 ### 🚀 How to enter the video store — Step by step
 
-**1. Start the machines.** Click **Start Lab Machine** in this Room and wait for its IP address. Then open **Start AttackBox**. The **Lab Machine** is the video store you investigate. The **AttackBox** is your computer for tests inside TryHackMe. Give the video store a few minutes to boot and copy the Lab Machine IP; it may change every session.
+**1. Start the lab.** Click **Start Lab Machine** in this Room and wait for its IP address. The **Lab Machine** is the video store you investigate. If you are not using Kali with the TryHackMe VPN, also click **Start AttackBox**: it will be your computer for tests. Give the video store a few minutes to boot and copy the Lab Machine IP; it may change every session.
 
-**2. Set up the website name.** Open the AttackBox terminal. Copy this block and replace **only** `LAB_MACHINE_IP` with the IP displayed in the Room, such as `10.x.x.x`:
+**2. Set up the website name.** Open a terminal in the AttackBox or in your Kali connected by VPN. Copy this block and replace **only** `LAB_MACHINE_IP` with the IP displayed in the Room, such as `10.x.x.x`:
 
 ```bash
 IP_VM=LAB_MACHINE_IP
@@ -54,11 +54,11 @@ getent hosts videoclub.rewind.test
 
 The first line stores this session's IP. The second removes any old video store entry. The third connects the IP to the fictional name, and the last checks it. You should see **the current IP** followed by `videoclub.rewind.test`.
 
-**3. Open the website.** In the AttackBox, open **Firefox** and enter `https://videoclub.rewind.test` in its address bar. Use the AttackBox Firefox; your own computer's browser may not be connected to the lab network.
+**3. Open the website.** On that same attacker machine, open **Firefox** and enter `https://videoclub.rewind.test` in its address bar. Your own computer's browser may not be connected to the lab network.
 
 **4. Certificate warning.** The video store uses an HTTPS certificate signed by a CA created for this lab. Firefox may warn because it does not know that CA. Check that you are in this Room and that the address is exactly `https://videoclub.rewind.test`. Only then open **Advanced** and continue for this lab. Do not do this for unrelated websites.
 
-**5. Check the result.** You should see the home page and be able to open **Catalogue** and **Archive**. If Firefox says *The connection has timed out*, check the IP again and confirm that the Lab Machine is still on. Run `getent hosts videoclub.rewind.test` to check the name. If it matches, wait briefly and run `nmap -Pn -p 80,443 "$IP_VM"`. If both ports show **filtered** or never respond, the issue is with connectivity or the VM; editing `hosts` or accepting the certificate will not fix it. Record the result and contact the Room owner.
+**5. Check the result.** You should see the home page and be able to open **Catalogue** and **Archive**. If Firefox says *The connection has timed out*, check the IP again and confirm that the Lab Machine is still on. Run `getent hosts videoclub.rewind.test` to check the name. If it matches, wait briefly and run `nmap -Pn -p 80,443 "$IP_VM"`. If both ports show **filtered** or never respond, the issue is with connectivity or the VM; editing `hosts` or accepting the certificate will not fix it. Restart the lab from the beginning and use the new IP shown by TryHackMe.
 
 ### 🌐 Alternative: Kali or another machine with VPN
 
