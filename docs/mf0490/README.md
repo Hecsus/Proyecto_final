@@ -49,3 +49,6 @@ La [ficha para jugadores](FICHA_JUGADOR.md) presenta el escenario y el objetivo 
 **Aviso: contiene spoilers.** [Spoilers — solución de las cuatro rutas](spoilers.md) explica cómo llegar a `user.txt` y `root.txt`. Si vas a resolver la máquina, consulta ese archivo después de intentarlo por tu cuenta.
 
 Las contraseñas literales, claves privadas, valores de las banderas y la OVA se conservan fuera de GitHub.
+
+La [guía de arranque en TryHackMe](arranque-thm.md) explica la corrección aplicada a la VM, cómo adaptarla a otro proyecto y qué resultados se comprobaron en la nueva instancia.
+
