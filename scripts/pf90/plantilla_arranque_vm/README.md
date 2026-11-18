@@ -1,91 +1,77 @@
-# Comprobar la red y los servicios al iniciar una VM
+# Comprobar la IP y los servicios al arrancar una VM
 
-Esta carpeta se puede copiar completa a un proyecto de clase. Contiene el script, la unidad de `systemd` y un archivo de configuración de ejemplo. Está pensada para Ubuntu Server con `systemd`; el reintento de Netplan es opcional. No contiene usuarios, contraseñas, IP ni nombres de una VM concreta.
+Esta carpeta contiene **un solo script** para Ubuntu Server o Debian con `systemd`. Detecta la interfaz de salida y su IPv4. Después revisa los servicios habituales del proyecto que **ya están habilitados**: SSH, Docker, Suricata, servidor web, base de datos, FTP y DNS. Si alguno todavía no ha arrancado, intenta iniciarlo. Muestra los contenedores Docker y los puertos en escucha.
 
-## 1. Comprueba tu VM
+No contiene datos de ninguna máquina concreta. No instala Docker ni Suricata, no inicia servicios deshabilitados, no abre puertos, no cambia Netplan ni arregla por sí solo la red de TryHackMe. Primero debes tener la VM y sus servicios funcionando.
 
-Arranca tu Ubuntu y abre una terminal **dentro de la VM**. Mira cómo se llama su interfaz y qué servicios existen:
+## Paso 1. Haz una copia de tu VM
+
+Antes de instalar cualquier servicio de arranque, guarda un snapshot o una copia recuperable. Si ya tienes una VM funcionando, comprueba su IP con:
 
 ```bash
 ip -br address
-ip route
-systemctl status ssh
-systemctl status docker
 ```
 
-Si tu proyecto usa otros servicios, compruébalos del mismo modo. Por ejemplo, `systemctl status suricata`. No añadas a la configuración un servicio que no esté instalado.
+## Paso 2. Copia los dos archivos a tu Ubuntu
 
-## 2. Copia esta carpeta a la VM
+Los dos archivos son `instalar_arranque_auto.sh` y este `README.md`. También puedes recibirlos juntos en `plantilla_arranque_vm_para_companeros.tar.gz`.
 
-Puedes colocarla dentro de la carpeta de tu proyecto en Ubuntu. Los cuatro archivos deben quedar juntos. Antes de cambiar el arranque, guarda una copia o snapshot de la VM.
+Si tienes el paquete en Windows, abre PowerShell en la carpeta donde lo guardaste y escribe, cambiando el usuario y la IP por los de **tu** VM:
 
-En la terminal, entra en esta carpeta con `cd`. Por ejemplo:
+```powershell
+scp .\plantilla_arranque_vm_para_companeros.tar.gz TU_USUARIO@IP_DE_TU_VM:~
+```
+
+En Ubuntu, extrae el paquete:
 
 ```bash
-cd ~/mi-proyecto/plantilla_arranque_vm
+tar -xzf ~/plantilla_arranque_vm_para_companeros.tar.gz -C ~
+cd ~/plantilla_arranque_vm
 ls
 ```
 
-Debe aparecer `comprobar_arranque.sh`, `comprobar-arranque.service`, `configuracion.example` y `README.md`.
+Si copiaste la carpeta por otro método, entra en ella con `cd`. `ls` debe mostrar el script y este README.
 
-## 3. Elige tus servicios
+## Paso 3. Instálalo con un comando
 
-Instala el archivo de ejemplo y edítalo:
-
-```bash
-sudo cp configuracion.example /etc/default/comprobar-arranque
-sudo nano /etc/default/comprobar-arranque
-```
-
-En `SERVICIOS`, escribe los nombres de los servicios de **tu** VM, por ejemplo `"ssh docker suricata"`. Si tienes una ruta por defecto, deja `INTERFAZ=` vacío; el script la detecta. Si no la tienes, escribe la interfaz vista en `ip -br address`, por ejemplo `INTERFAZ=ens33`. Deja `REINTENTAR_NETPLAN=0` salvo que uses Netplan y hayas comprobado que un segundo `netplan apply` es apropiado en tu VM.
-
-## 4. Instala y activa el arranque
-
-Ejecuta estos comandos desde la misma carpeta:
+Desde la carpeta que contiene el script:
 
 ```bash
-sudo install -m 755 comprobar_arranque.sh /usr/local/sbin/comprobar_arranque.sh
-sudo install -m 644 comprobar-arranque.service /etc/systemd/system/comprobar-arranque.service
-sudo systemctl daemon-reload
-sudo systemctl enable --now comprobar-arranque.service
-systemctl status comprobar-arranque.service
+sudo bash instalar_arranque_auto.sh
 ```
 
-Si aparece `active (exited)`, el script terminó. Si aparece `failed`, lee el motivo:
+El script se copia a `/usr/local/sbin/`, crea `comprobar-arranque-auto.service` y lo deja habilitado para los siguientes arranques. No tienes que escribir el nombre de la interfaz ni una lista de servicios.
+
+## Paso 4. Mira si ha funcionado
 
 ```bash
-journalctl -u comprobar-arranque.service -n 50 --no-pager
+systemctl status comprobar-arranque-auto.service
+journalctl -u comprobar-arranque-auto.service -b --no-pager
 ```
 
-## 5. Reinicia y prueba desde otra máquina
+Busca la IP, los servicios activos y los puertos. `active (exited)` significa que terminó la comprobación. Si aparece `failed`, lee el mensaje del registro: puede faltar la IP o fallar un servicio que ya tenías habilitado.
 
-Reinicia la VM y vuelve a mirar su IP y sus servicios:
+## Paso 5. Reinicia y prueba desde Kali
 
 ```bash
 sudo reboot
 ```
 
-Después de volver a entrar:
+Cuando Ubuntu vuelva a arrancar, repite `systemctl status` y `journalctl`. Desde Kali u otra máquina **autorizada** del laboratorio, usa la IP nueva de tu Ubuntu y solo los puertos de tu proyecto:
 
 ```bash
-ip -br address
-systemctl status comprobar-arranque.service
-sudo ss -tulnp
+nmap -Pn -p 22,80,443 IP_DE_TU_VM
 ```
 
-Desde Kali, AttackBox u **otra máquina del laboratorio autorizado**, prueba los puertos que realmente use tu proyecto:
+`open` significa que el puerto acepta conexiones. Si sale `filtered`, comprueba la IP, el túnel VPN si usas TryHackMe, la ruta, el firewall y que el servicio escuche. Este script puede iniciar un servicio habilitado, pero no controla el filtrado de la plataforma.
+
+## Si quieres quitarlo
+
+Desde la misma carpeta:
 
 ```bash
-nmap -Pn -p 22,80,443 IP_DE_LA_VM
+sudo bash instalar_arranque_auto.sh --desinstalar
 ```
 
-Sustituye `IP_DE_LA_VM` por la IP actual. `open` indica que el puerto acepta conexiones. `filtered` requiere revisar el estado de la VM, la ruta de red, el firewall y el servicio. Este script no abre puertos ni configura TryHackMe; solo espera la IP e inicia los servicios que hayas indicado. Si tu aplicación usa Docker Compose, comprueba también `docker compose ps`.
-
-## 6. Si quieres desactivarlo
-
-```bash
-sudo systemctl disable --now comprobar-arranque.service
-```
-
-Después puedes retirar los dos archivos instalados y `/etc/default/comprobar-arranque`. La copia original de esta carpeta puede permanecer en tu proyecto.
+También puedes ejecutar solo la comprobación, sin instalar nada, con `sudo bash instalar_arranque_auto.sh --comprobar`.
 

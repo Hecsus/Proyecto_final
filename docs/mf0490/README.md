@@ -20,17 +20,19 @@ Las transiciones de las tarjetas se inspiraron en [transitions.dev](https://gith
 
 Las capturas se tomaron desde Kali contra la OVA importada. Se comprobaron las seis páginas en ordenador y móvil, el cambio de idioma, los carteles y los enlaces de las pistas.
 
+La [prueba posterior en TryHackMe](prueba-thm.md) muestra capturas reales de la Room y de la web abierta desde Kali por VPN.
+
 ## Comprobaciones en el laboratorio
 
 | Qué se revisó | Resultado |
 |---|---|
 | Arranque de la OVA en una VM nueva | SSH, Suricata, Docker y los tres contenedores activos |
 | Sitio web | Seis páginas, selector ES/EN, seis carteles y pistas accesibles |
-| Recorrido desde Kali | Las cuatro entradas llegaron a `user.txt` y las cuatro escaladas a `root.txt` |
+| Recorrido desde Kali | Las cuatro entradas llegaron a `user.txt` y las cuatro escaladas a `root.txt`, también en una instancia de THM |
 | Cuenta independiente del profesor | Acceso SSH y privilegios `sudo` comprobados |
 | OVA corregida e importada | Swap activo, HTTPS 200 tras el arranque, cuatro entradas y cuatro escaladas desde Kali |
 
-Estas comprobaciones se hicieron en VMware con Kali como cliente. Después de arrancar la VM hay que esperar a que MariaDB y WordPress terminen de iniciarse antes de abrir la web.
+Primero se comprobó la OVA en VMware con Kali como cliente. La prueba en THM se documenta por separado. Después de arrancar la VM hay que esperar a que MariaDB y WordPress terminen de iniciarse antes de abrir la web.
 
 ### Arranque con 512 MB
 
