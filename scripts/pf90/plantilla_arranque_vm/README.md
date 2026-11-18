@@ -12,25 +12,22 @@ Antes de instalar cualquier servicio de arranque, guarda un snapshot o una copia
 ip -br address
 ```
 
-## Paso 2. Copia los dos archivos a tu Ubuntu
+## Paso 2. Copia el script a tu Ubuntu
 
-Los dos archivos son `instalar_arranque_auto.sh` y este `README.md`. También puedes recibirlos juntos en `plantilla_arranque_vm_para_companeros.tar.gz`.
-
-Si tienes el paquete en Windows, abre PowerShell en la carpeta donde lo guardaste y escribe, cambiando el usuario y la IP por los de **tu** VM:
+Solo necesitas `instalar_arranque_auto.sh`; esta guía es para consultarla. Si tienes el script en Windows, abre PowerShell en su carpeta y escribe, cambiando el usuario y la IP por los de **tu** VM:
 
 ```powershell
-scp .\plantilla_arranque_vm_para_companeros.tar.gz TU_USUARIO@IP_DE_TU_VM:~
+scp .\instalar_arranque_auto.sh TU_USUARIO@IP_DE_TU_VM:~
 ```
 
-En Ubuntu, extrae el paquete:
+Después, en Ubuntu:
 
 ```bash
-tar -xzf ~/plantilla_arranque_vm_para_companeros.tar.gz -C ~
-cd ~/plantilla_arranque_vm
-ls
+cd ~
+ls instalar_arranque_auto.sh
 ```
 
-Si copiaste la carpeta por otro método, entra en ella con `cd`. `ls` debe mostrar el script y este README.
+Si recibiste el paquete `plantilla_arranque_vm_para_companeros.tar.gz`, extráelo con `tar -xzf plantilla_arranque_vm_para_companeros.tar.gz` y entra en `plantilla_arranque_vm` antes de seguir.
 
 ## Paso 3. Instálalo con un comando
 
