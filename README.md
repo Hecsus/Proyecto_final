@@ -105,6 +105,10 @@ La ruta principal comienza en la web, continúa con una cuenta limitada de Ubunt
 
 El [resumen de PF90](docs/mf0490/README.md) explica el diseño y el alcance de las pruebas locales. El [código del sitio WordPress](config/wordpress/README.md) documenta sus seis páginas, carteles y animación. La [ficha para jugadores](docs/mf0490/FICHA_JUGADOR.md) presenta el objetivo sin revelar la solución.
 
+La [prueba de arranque en TryHackMe](docs/mf0490/arranque-thm.md) incluye el script, las comprobaciones desde Kali y AttackBox y el SHA-256 de la OVA cargada. La OVA permanece fuera de GitHub.
+
+La [plantilla de arranque para otras VMs](scripts/pf90/plantilla_arranque_vm/README.md) reúne los archivos y los pasos que pueden adaptar los compañeros.
+
 La OVA se importó como una VM nueva y se comprobó desde Kali hasta las dos banderas.
 
 **Cartelera del videoclub**
@@ -127,3 +131,4 @@ La OVA se importó como una VM nueva y se comprobó desde Kali hasta las dos ban
 El repositorio contiene configuraciones, scripts, certificados públicos, CSR y evidencias revisadas. Las contraseñas, claves privadas, `.env` real, copias de seguridad y archivos OVA quedan fuera. [.env.example](.env.example) muestra las variables necesarias con valores de ejemplo y [.gitignore](.gitignore) define las exclusiones.
 
 Las credenciales se conservan por separado. El material personal de aprendizaje tampoco forma parte de la entrega pública del repositorio.
+
