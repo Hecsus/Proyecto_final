@@ -1,0 +1,10 @@
+# Copia este archivo a /etc/default/comprobar-arranque y edítalo.
+# Déjalo vacío si la VM tiene una ruta por defecto que identifica su interfaz.
+INTERFAZ=
+
+# Escribe únicamente servicios instalados en tu VM, separados por espacios.
+SERVICIOS="ssh docker"
+
+# Activa esto solo si tu Ubuntu utiliza Netplan y necesitas reintentarlo.
+REINTENTAR_NETPLAN=0
+
