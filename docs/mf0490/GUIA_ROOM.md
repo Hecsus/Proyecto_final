@@ -23,7 +23,7 @@ La primera línea guarda la IP de esta sesión. La segunda quita una dirección 
 
 **4. Aviso del certificado.** El HTTPS del videoclub utiliza una autoridad certificadora creada para esta práctica. Firefox puede mostrar una advertencia porque no conoce esa autoridad. Comprueba que sigues en esta Room y que la dirección es exactamente `https://videoclub.rewind.test`. Solo entonces puedes abrir **Advanced** y continuar para este laboratorio. No hagas esto con páginas ajenas.
 
-**5. Comprueba que funciona.** Debes ver la portada y poder abrir **Catálogo** y **Archivo**. Si Firefox muestra *The connection has timed out*, vuelve a comprobar la IP y que la Lab Machine sigue encendida. Ejecuta `getent hosts videoclub.rewind.test` para verificar el nombre. Si todo coincide, espera un poco y prueba `nmap -Pn -p 80,443 "$IP_VM"`. Si ambos puertos aparecen **filtered** o siguen sin responder, el problema está en la conectividad o en la VM; cambiar el archivo `hosts` o aceptar el certificado no lo arreglará. Anota el resultado y avisa al responsable de la Room.
+**5. Comprueba que funciona.** Debes ver la portada y poder abrir **Catálogo** y **Archivo**. Si Firefox muestra *The connection has timed out*, vuelve a comprobar la IP y que la Lab Machine sigue encendida. Ejecuta `getent hosts videoclub.rewind.test` para verificar el nombre. Si todo coincide, espera un poco y prueba `nmap -Pn -p 80,443 "$IP_VM"`. Si ambos puertos aparecen **filtered** o siguen sin responder, el problema está en la conectividad o en la VM; cambiar el archivo `hosts` o aceptar el certificado no lo arreglará. Reinicia el laboratorio desde cero y usa la nueva IP que muestre TryHackMe.
 
 ### 🌐 Alternativa: Kali u otra máquina con VPN
 
