@@ -1,0 +1,16 @@
+[Unit]
+Description=Comprobar red y servicios de REWIND al arrancar
+After=systemd-networkd.service rewind-swap.service
+Wants=rewind-swap.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/rewind-arranque-thm.sh
+Restart=on-failure
+RestartSec=30s
+TimeoutStartSec=150s
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+
