@@ -103,7 +103,7 @@ Los resultados se conservan en archivos de texto con un índice por fase. Una ev
 
 La ruta principal comienza en la web, continúa con una cuenta limitada de Ubuntu y termina con una revisión de permisos y privilegios. También se puede empezar por DNS, FTP o un archivo de versiones Git. Las cuatro entradas permiten combinar caminos y llegar a las mismas dos banderas. La versión original de una sola ruta se conserva aparte.
 
-El [resumen de PF90](docs/mf0490/README.md) explica el diseño y el alcance de las pruebas locales y en TryHackMe. El [código del sitio WordPress](config/wordpress/README.md) documenta sus seis páginas, carteles y animación. La [ficha para jugadores](docs/mf0490/FICHA_JUGADOR.md) presenta el objetivo sin revelar la solución.
+El [resumen de PF90](docs/mf0490/README.md) explica el diseño y el alcance de las pruebas locales y en TryHackMe. El [código del sitio WordPress](config/wordpress/README.md) documenta sus seis páginas, carteles y animación. La [ficha para jugadores](docs/mf0490/FICHA_JUGADOR.md) presenta el objetivo sin revelar la solución. El [dossier docente de PF90](docs/mf0490/DOSSIER_DOCENTE.md) documenta el recorrido y las pruebas; **contiene spoilers**.
 
 La [prueba de arranque en TryHackMe](docs/mf0490/arranque-thm.md) incluye el script y el SHA-256 de la OVA cargada. Las [capturas y resultados de la Room](docs/mf0490/prueba-thm.md) muestran la web y las rutas comprobadas desde Kali. La OVA permanece fuera de GitHub.
 
