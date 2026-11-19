@@ -48,6 +48,8 @@ La [prueba de importación de la OVA corregida](evidencias/ova-corregida.txt) re
 
 La [ficha para jugadores](FICHA_JUGADOR.md) presenta el escenario y el objetivo sin revelar la solución. La [guía del sitio](../../config/wordpress/README.md) explica los archivos de la web y cómo aplicarlos a WordPress.
 
+El [dossier docente](DOSSIER_DOCENTE.md) reúne la OVA actual, el recorrido y las pruebas. **Contiene la solución técnica:** los jugadores deben consultarlo después de resolver el reto. Las credenciales y los valores de las banderas se entregan por separado.
+
 **Aviso: contiene spoilers.** [Spoilers — solución de las cuatro rutas](spoilers.md) explica cómo llegar a `user.txt` y `root.txt`. Si vas a resolver la máquina, consulta ese archivo después de intentarlo por tu cuenta.
 
 Las contraseñas literales, claves privadas, valores de las banderas y la OVA se conservan fuera de GitHub.
