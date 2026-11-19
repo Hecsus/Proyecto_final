@@ -16,7 +16,7 @@ Un videoclub ficticio para aprender a desplegar, administrar, proteger y monitor
 | PF89 · Comunicaciones seguras | CA externa, certificados, Nginx, HTTPS, auditoría TLS y correlación de registros | [Guías de las cinco fases](docs/mf0489/README.md) |
 | PF90 · Reto de laboratorio | Una ruta directa y tres alternativas opcionales, probadas desde Kali y en TryHackMe | [Resumen público de PF90](docs/mf0490/README.md) |
 
-PF88 y PF89 son la base de la máquina final. PF90 se preparó sobre una copia independiente para conservar la versión anterior. La documentación pública explica el sistema y sus pruebas sin revelar credenciales, banderas ni la solución del reto.
+PF88 y PF89 son la base de la máquina final. PF90 se preparó sobre una copia independiente para conservar la versión anterior. La ficha del jugador y la Room no revelan la solución. Este repositorio sí incluye un [archivo de spoilers](docs/mf0490/spoilers.md), señalado como tal, que explica las rutas para quien quiera consultarlas después de jugar. Las credenciales literales, las claves privadas y los valores de las banderas quedan fuera del repositorio.
 
 ## 🖥️ Componentes
 
@@ -103,7 +103,7 @@ Los resultados se conservan en archivos de texto con un índice por fase. Una ev
 
 La ruta principal comienza en la web, continúa con una cuenta limitada de Ubuntu y termina con una revisión de permisos y privilegios. También se puede empezar por DNS, FTP o un archivo de versiones Git. Las cuatro entradas permiten combinar caminos y llegar a las mismas dos banderas. La versión original de una sola ruta se conserva aparte.
 
-El [resumen de PF90](docs/mf0490/README.md) explica el diseño y el alcance de las pruebas locales. El [código del sitio WordPress](config/wordpress/README.md) documenta sus seis páginas, carteles y animación. La [ficha para jugadores](docs/mf0490/FICHA_JUGADOR.md) presenta el objetivo sin revelar la solución.
+El [resumen de PF90](docs/mf0490/README.md) explica el diseño y el alcance de las pruebas locales y en TryHackMe. El [código del sitio WordPress](config/wordpress/README.md) documenta sus seis páginas, carteles y animación. La [ficha para jugadores](docs/mf0490/FICHA_JUGADOR.md) presenta el objetivo sin revelar la solución.
 
 La [prueba de arranque en TryHackMe](docs/mf0490/arranque-thm.md) incluye el script y el SHA-256 de la OVA cargada. Las [capturas y resultados de la Room](docs/mf0490/prueba-thm.md) muestran la web y las rutas comprobadas desde Kali. La OVA permanece fuera de GitHub.
 
