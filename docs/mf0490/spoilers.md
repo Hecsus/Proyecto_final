@@ -169,7 +169,7 @@ El fallo es guardar una contraseña reutilizable en una copia que otros usuarios
 
 ## Qué se comprobó
 
-Las cuatro entradas llegaron al mismo `user.txt` y las cuatro escaladas permitieron leer el mismo `root.txt` desde la OVA bilingüe importada en VMware. Se comprobó también que los scripts modificados durante las pruebas volvieron a su contenido original. Las evidencias detalladas y los valores de las banderas están en el dossier **privado** del creador; este archivo no sustituye ese dossier.
+Las cuatro entradas llegaron al mismo `user.txt` y las cuatro escaladas permitieron leer el mismo `root.txt` desde la OVA importada en VMware y desde una instancia nueva de TryHackMe. Una segunda instancia de TryHackMe permitió comprobar de nuevo los puertos y la navegación desde Kali. Se restauraron los scripts modificados durante las pruebas; no se ensayaron las dieciséis combinaciones posibles. Los resultados públicos y sus límites están en la [prueba de TryHackMe](prueba-thm.md). Las salidas detalladas y los valores de las banderas permanecen en el dossier **privado** del creador.
 
 > **Aviso para compartir:** el repositorio está privado. Este archivo no debe mostrarse a los jugadores antes de que terminen el reto. Una advertencia escrita no impide que alguien con acceso al repositorio lo lea.
 
